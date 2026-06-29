@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benim Adım Kırmızı — Dramaturji Dosyası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Plex';src:url(./assets/fonts/IBMPlexSerif-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Plex';src:url(./assets/fonts/IBMPlexSerif-Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Plex';src:url(./assets/fonts/IBMPlexSerif-Italic.ttf) format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'PlexMono';src:url(./assets/fonts/IBMPlexMono-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+ --lapis:#121830; --lapis2:#19203f; --panel:#1c2447; --ivory:#ece3d0; --ivory2:#e3d8c0;
+ --ink:#1b1812; --gold:#c8a24c; --gold2:#9d8137; --cinnabar:#c63a20; --mist:#959cbb;
+ --line:#2a3260; --line-soft:#222a52;
+ --display:'Cormorant',Georgia,'Times New Roman',serif;
+ --body:'Plex',Georgia,serif; --mono:'PlexMono',ui-monospace,SFMono-Regular,Menlo,monospace;
+ --col:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lapis);color:#dfe2ee;font-family:var(--body);font-size:17px;line-height:1.62;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 28px}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:.01em}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.red{color:var(--cinnabar)}
+.muted{color:var(--mist)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.55;margin:0}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(18,24,48,.86);backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:11px;padding-bottom:11px;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top .brand{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+ margin-right:auto;white-space:nowrap;padding-right:18px}
+nav.top a{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:#c6cbe0;white-space:nowrap;
+ padding:6px 10px;border-radius:4px;transition:color .2s,background .2s}
+nav.top a:hover,nav.top a:focus-visible{color:var(--gold);background:rgba(200,162,76,.08)}
+
+/* hero */
+header.hero{padding:78px 0 56px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(3rem,9.5vw,6.6rem);margin:.06em 0 .12em;color:#f1ecdc}
+.hero .lede{font-family:var(--display);font-size:clamp(1.2rem,2.6vw,1.7rem);font-style:italic;color:#cdd2e6;
+ max-width:30ch;line-height:1.34;margin:0 0 40px}
+.spine-wrap{margin-top:10px}
+.spine{display:flex;gap:2px;align-items:flex-end;height:96px;margin-bottom:14px}
+.beat{flex:1 1 0;min-width:0;height:34%;background:var(--line);border-radius:1.5px;
+ transform:scaleY(.12);transform-origin:bottom;opacity:.25;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+.spine.go .beat{transform:scaleY(1);opacity:1}
+.beat.imge{height:100%;background:linear-gradient(180deg,#e7c873,var(--gold2));
+ box-shadow:0 0 12px rgba(200,162,76,.55),0 0 2px rgba(200,162,76,.9)}
+.beat:hover{filter:brightness(1.25)}
+.spine-cap{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;color:var(--mist);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.spine-cap b{color:var(--gold);font-weight:400}
+
+/* sections */
+section{padding:74px 0;border-bottom:1px solid var(--line-soft)}
+.s-head{max-width:62ch;margin-bottom:42px}
+.s-head h2{font-size:clamp(2rem,4.4vw,3rem);color:#f1ecdc;margin:.1em 0 .35em}
+.s-head p{color:#c4c9de;margin:0;font-size:1.06rem}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* theses */
+.theses{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.thesis{background:var(--lapis2);border:1px solid var(--line);border-top:2px solid var(--gold);
+ border-radius:3px;padding:30px 28px 32px}
+.thesis .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.thesis h3{font-size:1.7rem;color:#efe9da;margin:.4em 0 .55em}
+.thesis p{color:#c8cde0;margin:.5em 0;font-size:1.02rem}
+.thesis .layers{font-family:var(--mono);font-size:.82rem;color:var(--mist);margin-top:14px;line-height:1.7}
+.thesis .layers b{color:var(--gold);font-weight:400}
+.thesis.split h3 .red{color:var(--cinnabar)}
+
+/* heatmap viz */
+.viz-scroll{overflow-x:auto;padding-bottom:8px}
+.heat{display:grid;gap:2px;min-width:760px;--rowlabel:118px}
+.hlabel{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:#cfd4e8;display:flex;align-items:center;
+ justify-content:flex-end;padding-right:12px;height:22px}
+.hcell{height:22px;border-radius:1px;background:var(--line-soft)}
+.hcell.peak{outline:1.5px solid #f0d28a;outline-offset:0}
+.imgecell{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.voice-imge{background:var(--gold)} .voice-katil{background:var(--cinnabar)}
+.voice-kara{background:#5b7bc4} .voice-atölye{background:#4f9e8b} .voice-şeküre{background:#c77fa3}
+.voice-enişte{background:#8e78c2} .voice-ester{background:#b8863e} .voice-kurban{background:#767c92}
+.tick{font-family:var(--mono);font-size:.6rem;color:#7e84a0;text-align:center;height:14px;line-height:14px;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:22px;font-family:var(--mono);font-size:.74rem;color:#c6cbe0}
+.legend .it{display:flex;align-items:center;gap:7px}
+.legend .sw{width:13px;height:13px;border-radius:2px;display:inline-block}
+.scale{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--mist)}
+.scale .bar{height:11px;width:190px;border-radius:2px;background:linear-gradient(90deg,#1c2040,#c8a24c,#c63a20)}
+.callout{margin-top:30px;border-left:2px solid var(--cinnabar);background:rgba(198,58,32,.07);
+ padding:16px 20px;border-radius:0 4px 4px 0;color:#d8dcec;font-size:1.0rem}
+.callout b{color:#eab9a6;font-weight:400}
+
+/* ayn schema */
+.axis{margin-bottom:30px}
+.axis-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.axis-head .gk{font-family:var(--display);font-size:1.9rem;color:var(--gold);font-style:italic}
+.axis-head .en{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--lapis2);border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:3px;
+ padding:20px 20px 22px}
+.card .ch{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
+.card .q{font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.28;color:#efe9da;margin:0 0 12px}
+.card .ins{font-size:.95rem;color:#bcc1d6;margin:0}
+.card .flag{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:var(--cinnabar);margin-top:12px;text-transform:uppercase}
+.defstrip{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px 24px;
+ font-size:1.0rem;color:#d4d8ea}
+.defstrip b{color:var(--gold);font-weight:400}
+
+/* mirror narrative */
+.mirror{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.mface{background:var(--lapis2);border:1px solid var(--line);border-radius:3px;padding:26px 24px}
+.mface.toself{border-top:2px solid var(--cinnabar)} .mface.togod{border-top:2px solid var(--gold)}
+.mface .mk{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.mface.toself .mk{color:#e08a76} .mface.togod .mk{color:var(--gold)}
+.mface h3{font-size:1.4rem;color:#efe9da;margin:0 0 10px}
+.mface p{color:#c5cadd;font-size:1.0rem;margin:.4em 0}
+.gem{margin-top:26px;font-size:1.06rem;color:#d8dcec}
+.gem b{color:var(--gold);font-weight:400}
+.note-eti{margin-top:18px;font-family:var(--mono);font-size:.8rem;color:var(--mist);border-top:1px dashed var(--line);padding-top:14px}
+
+/* findings / freq */
+.freq{margin-top:6px}
+.frow{display:grid;grid-template-columns:118px 1fr 54px;align-items:center;gap:14px;margin:7px 0}
+.flab{font-family:var(--mono);font-size:.82rem;color:#cfd4e8;text-align:right}
+.ftrack{height:15px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden}
+.fbar{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px;
+ transition:width 1.05s cubic-bezier(.2,.8,.2,1)}
+.fbar.fred{background:linear-gradient(90deg,#8e2414,var(--cinnabar))}
+.freq.go .fbar{width:var(--w)}
+.fval{font-family:var(--mono);font-size:.8rem;color:var(--mist)}
+.frow.hl .flab{color:var(--cinnabar)} .frow.hl .fval{color:#eab9a6}
+.fnote{margin-top:26px;color:#c4c9de;font-size:1.0rem;max-width:64ch}
+.fnote b{color:var(--gold);font-weight:400}
+
+/* genealogy */
+.gen{margin-top:6px}
+.gnode{background:var(--lapis2);border:1px solid var(--line);border-radius:3px;padding:16px 22px;text-align:center}
+.gnode .gt{font-family:var(--display);font-size:1.3rem;color:#efe9da}
+.gnode .gd{font-family:var(--mono);font-size:.72rem;color:var(--mist);letter-spacing:.04em;margin-top:3px}
+.groot{max-width:520px;margin:0 auto;border-top:2px solid var(--gold)}
+.gconn{width:1px;height:26px;background:var(--gold2);margin:0 auto;opacity:.7}
+.gbranches{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:0}
+.gcol .gctitle{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:12px}
+.gstep{background:var(--lapis2);border:1px solid var(--line);border-radius:3px;padding:12px 16px;margin:0 0 8px;text-align:center}
+.gstep .gt{font-family:var(--display);font-size:1.12rem;color:#eae4d6}
+.gstep .gd{font-family:var(--mono);font-size:.66rem;color:var(--mist);margin-top:2px}
+.garrow{text-align:center;color:var(--gold2);font-size:.9rem;margin:0 0 8px}
+.gsplit{margin-top:26px;border:1px solid var(--cinnabar);background:rgba(198,58,32,.07);border-radius:4px;padding:22px 26px;text-align:center}
+.gsplit .gq{font-family:var(--display);font-style:italic;font-size:1.35rem;color:#f0d9cf;margin:0 0 8px}
+.gsplit p{color:#cdd2e6;margin:.3em 0;font-size:.98rem}
+
+/* reports */
+details.report{border:1px solid var(--line);border-radius:4px;margin:14px 0;background:var(--lapis2);overflow:hidden}
+details.report>summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;align-items:center;gap:14px}
+details.report>summary::-webkit-details-marker{display:none}
+details.report>summary .rt{font-family:var(--display);font-size:1.3rem;color:#efe9da}
+details.report>summary .rk{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--gold);
+ border:1px solid var(--gold2);border-radius:3px;padding:3px 8px;text-transform:uppercase}
+details.report>summary .plus{margin-left:auto;color:var(--gold);font-family:var(--mono);font-size:1.2rem}
+details.report[open]>summary .plus{transform:rotate(45deg)}
+details.report>summary .plus{transition:transform .25s}
+.report .page{background:var(--ivory);color:var(--ink);padding:34px 40px 40px;font-size:16px;line-height:1.6}
+.report .page h1{font-family:var(--display);font-size:1.9rem;color:var(--ink);margin:.2em 0 .1em}
+.report .page h2{font-family:var(--display);font-size:1.4rem;color:var(--cinnabar);margin:1.3em 0 .4em;font-weight:600}
+.report .page h3{font-family:var(--body);font-weight:700;font-size:1.06rem;color:var(--ink);margin:1.1em 0 .3em}
+.report .page p{margin:.6em 0}
+.report .page ul,.report .page ol{margin:.5em 0;padding-left:1.4em}
+.report .page li{margin:.25em 0}
+.report .page blockquote{border-left:2px solid var(--cinnabar);margin:.8em 0;padding:.2em 0 .2em 16px;color:#5a534a;font-style:italic}
+.report .page code{font-family:var(--mono);font-size:.9em;background:#e0d6bf;padding:1px 4px;border-radius:3px}
+.report .page table{border-collapse:collapse;width:100%;margin:1em 0;font-family:var(--mono);font-size:.78rem}
+.report .page th{text-align:left;border-bottom:1.5px solid var(--ink);padding:7px 9px;background:#e4dac4}
+.report .page td{border-bottom:.5px solid #cfc6af;padding:7px 9px;vertical-align:top}
+.report .page hr{border:none;border-top:1px solid #cfc6af;margin:1.4em 0}
+.report .page em{font-style:italic} .report .page strong{font-weight:700}
+.ok{color:#4f6b34;font-weight:700} .bad{color:#b5341f;font-weight:700} .warn{color:#a9781b;font-weight:700}
+
+/* materials */
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mat{background:var(--lapis2);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.mat img{width:100%;display:block;border-bottom:1px solid var(--line);background:#ece3d0}
+.mat .mc{padding:13px 15px}
+.mat .mn{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#dfe2ee}
+.mat .md{font-family:var(--mono);font-size:.64rem;color:var(--mist);margin-top:3px}
+.matfiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.matfile{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
+.matfile .mn{font-family:var(--mono);font-size:.76rem;color:#e7eaf4}
+.matfile .md{font-family:var(--mono);font-size:.66rem;color:var(--mist);margin-top:4px}
+.matnote{margin-top:18px;font-family:var(--mono);font-size:.78rem;color:var(--mist)}
+.dlrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.dl{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);
+ border:1px solid var(--gold2);border-radius:3px;padding:5px 11px;text-decoration:none;transition:background .2s,color .2s}
+.dl:hover,.dl:focus-visible{background:var(--gold);color:#14182e}
+
+footer{padding:54px 0 64px}
+footer .f1{font-family:var(--display);font-style:italic;font-size:1.35rem;color:#dfe2ee;max-width:40ch}
+footer .f2{font-family:var(--mono);font-size:.74rem;color:var(--mist);margin-top:20px;line-height:1.7;max-width:70ch}
+
+/* floating tooltip */
+#tip{position:fixed;z-index:99;pointer-events:none;opacity:0;transition:opacity .12s;
+ background:#0d1226;border:1px solid var(--gold2);border-radius:4px;padding:7px 11px;
+ font-family:var(--mono);font-size:.74rem;color:#ece3d0;max-width:280px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+@media (max-width:760px){
+ body{font-size:16px}
+ .theses,.cards,.mirror,.gbranches,.mats{grid-template-columns:1fr}
+ .mats{grid-template-columns:1fr 1fr}
+ .frow{grid-template-columns:92px 1fr 42px}
+ .heat{--rowlabel:92px}
+ .report .page{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important}
+ html{scroll-behavior:auto}
+ .beat{transform:scaleY(1);opacity:1}
+ .reveal{opacity:1;transform:none}
+ .freq .fbar{width:var(--w)}
+}
+</style>
+</head><body>
+<div id="tip"></div>
+<nav class="top"><div class="wrap">
+ <span class="brand">Benim Adım Kırmızı · dosya</span>
+ <a href="#tezler">Tezler</a><a href="#metronom">Metronom</a><a href="#ayn">ʿAyn</a>
+ <a href="#ayna">Ayna</a><a href="#bulgular">Bulgular</a><a href="#soyagaci">Soyağacı</a>
+ <a href="#raporlar">Raporlar</a><a href="#malzemeler">Malzemeler</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <p class="eyebrow">dramaturji dosyası · IKSV — Riksteatern — Théâtre de la Ville</p>
+ <h1>Benim Adım <span class="red">Kırmızı</span></h1>
+ <p class="lede">Sahne uyarlaması için analitik aygıt — meddah, ʿayn ve temsilin iki geleneği.</p>
+ <div class="spine-wrap">
+   <div class="spine" id="spine"></div>
+   <div class="spine-cap"><span>Bölüm 1 → 59</span><span><b>Dokuz nesne-anlatıcı</b> neredeyse eşit aralıkta: yapısal metronom</span></div>
+ </div>
+</div></header>
+
+<section id="tezler"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">çıkış noktası</p><h2>İki tez</h2>
+  <p>Bütün uyarlama iki taşıyıcı önerme üzerinde duruyor.</p></div>
+ <div class="theses reveal">
+  <div class="thesis"><span class="tag">Tez 01 · Meddah</span><h3>Yapısal menteşe</h3>
+   <p>Meddah uyarlamanın omurgası: her gece kahvehanede nakkaşlarla buluşur, illüstrasyonlarla hikâye anlatır.</p>
+   <p>Anlatı üç eş zamanlı oyunculuk katmanında işler.</p>
+   <div class="layers"><b>1.</b> meddahın kendi bedeni<br><b>2.</b> imgenin sesi<br><b>3.</b> imgenin ʿaynı (özü)</div></div>
+  <div class="thesis split"><span class="tag">Tez 02 · Kardeş çatağı</span><h3>Aile içi bir <span class="red">yarık</span></h3>
+   <p>İslam ve Batı temsil gelenekleri birbirine yabancı değil; ortak Yeni-Platoncu attan — Plotinos’tan — ayrılır.</p>
+   <p>Kırılma noktası tek bir doktrin sorusu: <em>Tanrı tikel bir insan yüzü alabilir mi?</em></p>
+   <p class="muted">Bu çerçeve, Oryantalist sahneleme tuzaklarını kapatır.</p></div>
+ </div>
+</div></section>
+
+<section id="metronom"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">omurga</p><h2>Metronom ve ısı haritası</h2>
+  <p>Dokuz nesne-anlatıcı romanı eşit aralıklarla böler. Altındaki yedi motif, 59 bölüm boyunca yoğunluğunu değiştirir — her hücre 1000 sözcüğe düşen sıklık.</p></div>
+ <div class="reveal"><div class="viz-scroll"><div class="heat" id="heat"></div></div>
+  <div class="scale"><span>az</span><span class="bar"></span><span>yoğun</span><span style="margin-left:8px">· altın → kırmızı = zirve</span></div>
+  <div class="legend" id="legend"></div>
+  <div class="callout"><b>Körlük en yoğun tek bölüm finalde değil — B14 (Zeytin/katil).</b> Romanın “görme → kör-görü” yayını, katili çok önceden, körlük motifinin zirvesiyle işaretliyor.</div>
+ </div>
+</div></section>
+
+<section id="ayn"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">çekirdek kavram</p><h2>ʿAyn şeması</h2>
+  <p>ʿayn üç anlamı aynı anda taşır: göz, kaynak-pınar, bireysel öz. Dokuz nesne-anlatıcı bu üç felsefi kayıtta okunabilir — bir nesneye “ben” deme hakkını veren şey.</p></div>
+ <div class="axis reveal"><div class="axis-head"><span class="gk">GÖZ</span><span class="en">eye · görme, görülme</span></div><div class="cards"><div class="card"><div class="ch">B3 · Köpek</div><p class="q">“Bana bakan kim?” Görülmenin, resmedilmiş bakışın sesi.</p><p class="ins">Bakışı dışarı ver; seyirciyi gören nesne ol.</p></div><div class="card"><div class="ch">B24 · Ölüm</div><p class="q">Ölüm kendi suretine bakar: ölümü görmek mümkün mü?</p><p class="ins">Bakışın eşiğinde dur; görülemeyeni göster.</p></div><div class="card"><div class="ch">B54 · Kadın</div><p class="q">Aynada kendini seyreden, bakılan ve bakan kadın.</p><p class="ins">Bakışın iki yönünü aynı bedende taşı.</p></div></div></div><div class="axis reveal"><div class="axis-head"><span class="gk">KAYNAK</span><span class="en">source · köken, aidiyet, değer</span></div><div class="cards"><div class="card"><div class="ch">B10 · Ağaç</div><p class="q">“Bir ağacın resmi değil, manası olmak isterim.” Kökünden, kitabından kopuş.</p><p class="ins">Aidiyetin kaybını taşı; köke özlemi ver.</p></div><div class="card"><div class="ch">B31 · Kırmızı</div><p class="q">Her yerde olan, kaynağı görünmeyen renk: kırmızının her-yerdeliği.</p><p class="ins">Kaynağı her yere yay; tek bir yere ait olma.</p></div><div class="card"><div class="ch">B19 · Para</div><p class="q">“Suretim burada, kendim kesedeyim.” Değerin kaynağı ile sureti ayrı.</p><p class="ins">Değer ile görüntü yarığını oyna.</p><div class="flag">en zayıf eksen</div></div></div></div><div class="axis reveal"><div class="axis-head"><span class="gk">ÖZ</span><span class="en">essence · bireyleşme, benlik</span></div><div class="cards"><div class="card"><div class="ch">B35 · At</div><p class="q">“O hep resmedilen ben miyim?” Tümel atlık (mâhiyye) ile bu-at (’ayn) — İbn Sînâ’nın “atlık”ı.</p><p class="ins">“Bir mi, çok mu” gerilimini gövdende tut.</p></div><div class="card"><div class="ch">B47 · Şeytan</div><p class="q">Eğilmeyen, diretilen “ben”: kibrin sesi.</p><p class="ins">Bireyselleşmiş benliği, reddi sahiplen.</p></div><div class="card"><div class="ch">B50 · İki Abdal</div><p class="q">Eriyen “biz”: benliğin fenâda dağılışı.</p><p class="ins">Benliği boşalt; “ben”i “biz”e bırak.</p><div class="flag">en spekülatif</div></div></div></div>
+ <div class="defstrip reveal">ʿayn = <b>göz · kaynak · öz</b>. Soyut tümel = mâhiyye (mahiyet); bireysel gerçeklik = ʿayn — Tanrı bilgisindeki ezelî karşılığı <b>a’yân-ı sâbite</b>. Tasnif bir berraklık iskelesidir; “kaynak” ekseni üçünün en zayıf zeminlisi, “öz” ile teknik olarak iç içedir.</div>
+</div></section>
+
+<section id="ayna"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">alegori</p><h2>Aynanın yönü</h2>
+  <p>Görmek yansıtmaktır; resim tutulan bir aynadır. Asıl mesele aynanın hangi yöne çevrildiğidir.</p></div>
+ <div class="mirror reveal">
+  <div class="mface toself"><div class="mk">kendine dönük</div><h3>Suret · Narkissos</h3>
+   <p>Frenk portresi, kibir. Katil aynaya bakıp kendi yüzünü çizer, kendini âlemin merkezine koyar (B46, B58).</p>
+   <p class="muted">Perspektifle aynı jest: tek bir benin bakışı. Şeytan’ın “ben”i de buradadır.</p></div>
+  <div class="mface togod"><div class="mk">Tanrı’ya dönük · boşaltılmış</div><h3>Mana · fenâ</h3>
+   <p>Cilalanmış kalp, kör usta. Üstat Osman kendi gözünü aynada izleyip iğneyle kör eder (B51).</p>
+   <p class="muted">Körlük = üzerinde “ben” kalmayan, yalnızca içe kazınmış nuru yansıtan saf ayna.</p></div>
+ </div>
+ <p class="gem reveal">Gözbebeği, Arapçada <b>“insân el-ʿayn”</b> — gözün insancığı; Türkçede <b>gözbebeği</b>. Yani gözbebeği zaten gözün içindeki aynadır: bakanın orada yansıdığı yer. İbn Arabî İnsan-ı Kâmil’i kâinat-gözünün bebeği sayar.</p>
+ <p class="note-eti reveal">Etimoloji uyarısı: “ayna” Farsça <em>âyîne</em>’den gelir; Arapça <em>ʿayn</em> ile akraba değildir. Benzerlik rastlantısaldır — ilişki bir alegoridir, akrabalık değil.</p>
+</div></section>
+
+<section id="bulgular"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">bulgular</p><h2>Tema sözcükte görünmez</h2>
+  <p>Lemmatize edilmiş sıklıklar. “Suret” bütün romanda yalnızca beş kez geçer — derin tema sözcük düzeyinde neredeyse görünmezdir; metafizik yapısal olarak kurulur.</p></div>
+ <div class="freq reveal" id="freq"></div>
+ <p class="fnote reveal">Ham frekans fiilleri ezer; lemmatizasyon onları geri getirir: <b>görmek ×17,6</b>, <b>ölmek ve çizmek ×43,5</b>. Bu, motif ısı haritasını bağımsız olarak doğrular — ve “suret = 5” bulgusu, neden yapıyı (nesne-anlatıcıları) okumak gerektiğini gösterir.</p>
+</div></section>
+
+<section id="soyagaci"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">soyağacı</p><h2>Ortak attan ayrılık</h2>
+  <p>Kardeş çatağı tezinin felsefi zinciri: tek bir Yeni-Platoncu kökten iki kol, tek bir doktrin sorusunda ayrılır.</p></div>
+ 
+<div class="gen reveal">
+ <div class="gnode groot"><div class="gt">Plotinos · MS ~270</div><div class="gd">Bir → Akıl → Ruh · sudûr</div></div>
+ <div class="gconn"></div>
+ <div class="gnode groot"><div class="gt">“Aristoteles’in Teolojisi”</div><div class="gd">Arapça Plotinos derlemesi · ortak miras</div></div>
+ <div class="gconn"></div>
+ <div class="gbranches">
+   <div class="gcol"><div class="gctitle">Batı kolu</div>
+     <div class="gstep"><div class="gt">Augustinus</div></div><div class="garrow">↓</div>
+     <div class="gstep"><div class="gt">Pseudo-Dionysios</div></div><div class="garrow">↓</div>
+     <div class="gstep"><div class="gt">Ficino</div><div class="gd">Floransa Yeni-Platonculuğu</div></div>
+   </div>
+   <div class="gcol"><div class="gctitle">İslam kolu</div>
+     <div class="gstep"><div class="gt">el-Kindî</div></div><div class="garrow">↓</div>
+     <div class="gstep"><div class="gt">İbn Sînâ</div><div class="gd">mâhiyye / “atlık”</div></div><div class="garrow">↓</div>
+     <div class="gstep"><div class="gt">Sühreverdî → İbn Arabî</div><div class="gd">a’yân-ı sâbite</div></div>
+   </div>
+ </div>
+ <div class="gsplit"><p class="gq">Tanrı tikel bir insan yüzü alabilir mi?</p>
+   <p><b>Enkarnasyon</b> “evet” der → tikel suret kutsaldır → portre, perspektif.</p>
+   <p><b>Tevhid</b> “hayır” der → suret yok → ezelî biçim, minyatür.</p>
+   <p class="muted">Çatışma medeniyetler arası değil; ortak attan ayrılan aile içi bir yarık.</p>
+ </div>
+</div>
+
+</div></section>
+
+<section id="raporlar"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">derinlik</p><h2>Analitik raporlar</h2>
+  <p>Şemaların ve kavramların tam metinleri. Her biri kaynaklarıyla; zayıf noktalar dürüstçe işaretli.</p></div>
+ <details class="report reveal"><summary><span class="rk">05</span><span class="rt">Şemalar — derin anlam</span><span class="plus">+</span></summary><div class="page"><h1>İki Şema Ne Anlatıyor</h1>
+<h3><em>Benim Adım Kırmızı</em> sahne uyarlaması · dramaturji notu</h3>
+<p>Bu metin, ürettiğimiz iki görsel levhanın — <strong>motif haritası</strong> ile <strong>’ayn şeması</strong> — ne işe yaradığını ve asıl olarak romanın hangi derin damarına bastığını anlatıyor. Tasavvuf ya da felsefe terimleri bilmeyen birinin de rahatça izleyebilmesi için her soyut kavramı somut bir örnekle açıyorum. Sonunda, masaya koymadan önce bilmen gereken zayıf noktaları da dürüstçe sıralıyorum.</p>
+<hr />
+<h2>Önce kısa kontrol</h2>
+<p>Veride Pamuk'un yakalayabileceği bir hata kalmadı. 59 bölümün anlatıcısı tek tek doğrulandı; yanlış atama yok. İki küçük tutarsızlığı bu turda düzelttim: posterdeki "123.547 sözcük" sahte bir kesinlikti (analiz 123.300 sözcük üzerinden yapıldı, farkı epigraf ve başlıklar yaratıyordu) — "≈123.300" yaptım. İkincisi daha önemliydi: okuma notu "körlük finalde doruğa çıkar" diyordu, oysa ham sayımda <strong>en yoğun tek bölüm B14'ün kendisi</strong> (Zeytin), finalden bile yüksek. Notu düzelttim: körlük önce B14'te patlıyor, sonra finalde sürekli bir kümeye dönüşüyor. Geri kalan her şey sağlam.</p>
+<hr />
+<h2>Birinci levha: Motif haritası</h2>
+<h3>Yüzeyde ne yapıyor</h3>
+<p>Romanın kalp atışlarını çiziyor. Üstte 59 bölüm soldan sağa diziliyor; kırmızı hücreler kahvehanede bir nesnenin (köpek, ağaç, altın…) konuştuğu bölümler. Altta yedi tema — görme, körlük, resim, Frenk üslubu, üslup-imza-kusur, aşk, ölüm — her bölümde ne kadar yoğunlaştığı koyulukla gösteriliyor. Sağdaki rakam, o temanın tüm romandaki toplam geçiş sayısı.</p>
+<p>Bir EKG gibi düşün: nerede hangi temanın nabzı hızlanıyor, hangisi sessizleşiyor, çıplak gözle görünüyor.</p>
+<h3>Asıl söylediği şey</h3>
+<p>Haritanın gösterdiği en derin şey tek bir karşıtlık: <strong>görme ile körlük.</strong> "Görme" satırı neredeyse baştan sona dolu — bu romanda herkes sürekli bakıyor, gözlüyor, resme bakıyor. "Körlük" satırı ise uzun süre bomboş; sonra B14'te aniden patlıyor ve finalde bir küme halinde geri dönüyor.</p>
+<p>Bu boşluk-sonra-patlama tesadüf değil; romanın bel kemiği. Çünkü bu dünyada <strong>iki türlü "görmek" var:</strong></p>
+<p>Birincisi, Frenk ressamının görmesi. Işık nesneye çarpar, göz nesnenin tam o anda, tam o noktadan göründüğü halini kaydeder. <em>Bu</em> atı, <em>buradan</em> bakınca nasılsa öyle. Perspektif budur: dünyayı tek bir gözün, tek bir yerden görüşü.</p>
+<p>İkincisi, İslam nakkaşının görmesi. Nakkaş gözüyle değil, Tanrı'nın gördüğü gibi görmeye çalışır. <em>Bu</em> atı değil, atın ezelî fikrini — "atlık"ı — hiçbir yerden ve her yerden aynı anda. Gölgesiz, tek ışık kaynağı olmayan, yukarıdan ve yandan aynı anda görünen at; çünkü Tanrı her şeyi birden görür.</p>
+<p>İşte burada körlük anlamını değiştiriyor. <strong>Körlük bir eksiklik değil, bir mezuniyet.</strong> Gözleri kör olan (ya da kendini kör eden) yaşlı usta artık aldatıcı yüzeyi görmez; hafızasından, ruhuna kazınmış ezelî biçimden çizer. Kör olmak, gören gözü kaybetmek değil, <em>Tanrı'nın gözüyle görmeye</em> geçmektir.</p>
+<p>Bunu somutlaştırayım: Bir müzik parçası öğrendiğini düşün. Başta notalara bakarsın — gözün kâğıtta, bu "optik görme". Usta ise gözleri kapalı çalar; parça artık onun bir parçası olmuştur, görmesine gerek yoktur, çünkü o parçanın <em>kendisi</em> olmuştur. Gözünü kapatmak müziği kaybetmek değil, tümüyle içine almaktır. Romandaki körlük tam olarak budur.</p>
+<p>Harita bu yüzden değerli: roman gözle görmeden (baş tarafta) kör-görüye (sonda) doğru ilerliyor — insan gözünden Tanrı gözüne. Notta yazdığım "görüden kör-görüye" bunu kastediyor.</p>
+<h3>İki ayrıntının derin anlamı</h3>
+<p><strong>B14'teki erken körlük patlaması.</strong> Bu bölüm Zeytin'in bölümü — ve romanın sonunda katilin Zeytin olduğunu öğreniyoruz. Körlük takıntısının en yoğun olduğu yerin katilin bölümü olması bir ipucu: bu adam basit bir hırsız değil. Cinayeti <em>metafizik bir yaradan</em> çıkıyor. Ezelî biçime inanan biri, kendini Frenk üslubunun bireysel, fâni güzelliğine kaptırınca ruhunda bir yarık açılıyor; körlük (yani ezelî görüye sadakat) ona hem çekici hem dehşet verici geliyor. Cinayet o yarığın sonucu. Harita katili, okur fark etmeden, çok önceden işaretliyor.</p>
+<p><strong>Eş aralıklı kırmızı vuruşlar (metronom).</strong> İmge-anlatıcılar (köpek, ağaç, altın, ölüm, kırmızı, at, şeytan, iki abdal, kadın) romana neredeyse düzenli aralıklarla serpiştirilmiş. Bu, kahvehane meddahının düzenli olarak hikâyeyi kesip <em>nesneleri</em> konuşturması demek. Neden? Çünkü romanın bütün derdi şu: imgenin kendi canı, kendi sesi, kendi özü var mı? Nesneleri bizzat konuşturmak, romanın kendi merkezî sorusunu sahnelemesidir. Senin "meddah = yapının menteşesi" tezini metin doğruluyor.</p>
+<hr />
+<h2>İkinci levha: ’ayn şeması</h2>
+<p>Bu daha zor olanı, o yüzden en baştan, hiçbir terim bilmediğini varsayarak kuruyorum.</p>
+<h3>Romanın asıl sorusu</h3>
+<p>Bir nakkaş bir at çizerken aslında <em>neyi</em> çiziyor? Gördüğü şu belirli atı mı? Yoksa Tanrı'nın zihnindeki ezelî "at"ı mı? Bütün çatışmanın motoru bu soru. Roman bir cinayet hikâyesi gibi görünür ama altında yatan kavga budur: imge, gerçek tek tek şeyleri mi yoksa onların ezelî özünü mü resmetmeli?</p>
+<h3>’ayn: tek kelime, üç anlam</h3>
+<p>Arapça <strong>’ayn</strong> (okunuşu "ayn") sözcüğü aynı anda üç şey demek — ve bu üçü aslında gizlice tek bir fikir:</p>
+<ol>
+<li><strong>Göz</strong> — gören organ.</li>
+<li><strong>Kaynak / pınar</strong> — yerden fışkıran su kaynağı gibi; bir şeyin çıktığı, doğduğu nokta. (Arapçada ’ayn aynı zamanda "pınar" demektir.)</li>
+<li><strong>Bir şeyin bireysel özü</strong> — onu <em>o belirli şey</em> yapan, başka hiçbir şeye benzemeyen çekirdeği. Felsefede buna "bu-luk" (haecceitas) denir: bu masanın "bu masa"lığı.</li>
+</ol>
+<p>Neden tek kelime üçünü birden taşısın? Sezgisel açıklaması şu: Bu dünya görüşünde bir şeyi <em>gerçekten görmek</em> (göz), onun <em>özünü görmek</em> demektir (öz); ve o öz, şeyin Tanrı'dan <em>çıktığı yer</em>dir (kaynak). Doğru gören göz, şeyin öz-kaynağını görür. Görme, görülen-gerçek ve nereden-geldiği tek noktada birleşir. Bu yüzden tek sözcük bütün zinciri tutar. ’ayn, bu romanın gizli anahtar kelimesidir — Pamuk onu <em>söylemez</em> ama nesne-anlatıcıların hepsi onun üç yüzünden birini oynar.</p>
+<h3>Sözlükteki elma, eldeki elma (dhāt ve ’ayn farkı)</h3>
+<p>Burada ikinci bir terim lazım: <strong>dhāt.</strong></p>
+<ul>
+<li><strong>dhāt</strong> = soyut "ne tür şey" — genel "atlık", türün tarifi. Sözlükteki "elma" maddesi.</li>
+<li><strong>’ayn</strong> = somut "şu tek olan" — <em>bu</em> at, yarasıyla, adıyla. Elindeki şu elma, bereli kabuğuyla.</li>
+</ul>
+<p>Romanın derin kavgası tam buradan geçer: resim sözlükteki elmanın peşinden mi gitmeli (İslam'ın ezelî biçimi), yoksa eldeki bereli elmanın peşinden mi (Frenk'in bireysel portresi)? Atın bölümünde at bunu doğrudan sorar: "O hep resmedilen ben miyim?" — yani "bütün o resimlerde aynı tek 'ben' mi var (ezelî biçim), yoksa her biri ayrı mı (bireysel)?" Bu cümle, bütün tartışmanın çıplak halidir.</p>
+<h3>Tanrı'nın zihnindeki ezelî kroki (a'yân-ı sâbite)</h3>
+<p>İbn Arabî adlı düşünürün bir fikri var (terimi bilmen gerekmez, fikri yeter): <strong>Bir şey dünyada var olmadan önce, onun bireysel özü Tanrı'nın bilgisinde ezelden beri bir fikir olarak vardır.</strong> Çalınmadan önce var olan bir nota gibi. Yaşayacak her köpeğin "notası" Tanrı'nın zihninde çoktan yazılıdır.</p>
+<p>Bu fikrin sahne için sonucu muazzam: Eğer her şeyin ezelî bir bireysel özü varsa, o zaman bir köpeğin, bir ağacın, bir altının da bir "ben"i, dolayısıyla potansiyel bir sesi vardır. <strong>Pamuk'un konuşan nesneleri işte bu metafiziğin edebî sahnelenmesidir.</strong> Her nesne-anlatıcı, bir bölüm boyunca sesini bulmuş bir ’ayn'dır.</p>
+<h3>Şemanın yapısı: üç yüz, dokuz nesne</h3>
+<p>Dokuz imge-anlatıcı, ’ayn'ın üç yüzünden birine yaslanıyor:</p>
+<p><strong>GÖZ yüzü — bakış, görme, görülme.</strong> Köpek "gördüğünüz gibi…" diye başlar, bedenini bakışa sunar. Ölüm "korkunuzu gözlerinizden okuyorum" der; bakanın dehşetinin bilincindedir. Kadın açık penceredeki bir yüzdür, görmekten doğan arzudur. Bu üçü hep <em>bakmak ve bakılmak</em> etrafında döner.</p>
+<p><strong>KAYNAK yüzü — köken, nereden geldiği, değer.</strong> Ağaç kitabından koparılmıştır: "hangi hikâyenin parçasıyım bilmiyorum" der, kökenini arar. Kırmızı "her yerdeydim ve her yerdeyim" der; bütün resimlerde, bütün çağlarda akan canlı pınardır. Altın değerin ölçüsüdür: "suretim burada, kendim kesede" — değerinin nerede durduğunu sorgular. Bu üçü <em>kaynak ve aidiyet</em> etrafında döner.</p>
+<p><strong>ÖZ yüzü — biriciklik, benlik, ego.</strong> At ezelî biçim ile bu-at gerilimidir. Şeytan "kendime inanırım" der; eğilmeyi reddeden, "ben ateştenim, Âdem çamurdan" diyen mutlak benliktir. İki Abdal ise romanın <em>tek</em> "Biz"idir; benliğin eriyip çoğullaştığı yerdir.</p>
+<p>Ve şemanın en güzel yeri burada: <strong>Şeytan ile İki Abdal, öz ekseninin iki karşı kutbu.</strong> Şeytan benliğini sonuna kadar diretir ("ben, ben, ben"); İki Abdal benliğini eritir ("biz"). Öz ekseni, en şişkin egodan onun yok oluşuna kadar uzanan bir yelpazedir. (Tasavvufta benliğin Tanrı'da erimesine <em>fenâ</em> denir — Abdal'ların kutbu budur.)</p>
+<h3>Sahneye çevirisi: meddahın üç katmanı</h3>
+<p>Şema neden işine yarar? Çünkü oyunculuk talimatına dönüşür. Meddahın üç katmanı var: kendi bedeni (1), nesnenin sesini takınması (2), ve nesnenin <em>’ayn</em>'ını bulması (3). Ama hangi ’ayn yüzünü oynayacağı nesneye göre değişir:</p>
+<p>Ölüm bölümünde oyuncu, seyirciye kilitlenmiş bir <em>göz</em> oynar. Kırmızı bölümünde, tek bedenden taşan bir <em>pınar</em>. Şeytan bölümünde, kibirli ve biricik bir <em>ben</em>. Şema, oyuncuya hangi kayda gireceğini söyler. Üçüncü katman (’ayn) soyut bir fikir değil; her nesne için somut bir beden hâli.</p>
+<hr />
+<h2>İki şema birlikte: asıl omurga</h2>
+<p>Şimdi ikisini birleştir, çünkü asıl derinlik orada.</p>
+<p>Motif haritası <strong>hareketi</strong> gösterir: roman gözle görmeden kör-görüye, insan gözünden Tanrı gözüne ilerler. ’ayn şeması ise <strong>gözün neden bu kadar önemli olduğunu</strong> açıklar: çünkü ’ayn zaten <em>göz</em>dür, ve göz öze ve kaynağa açılan kapıdır. Bütün dram tek bir soru etrafında döner: <em>Nasıl görmeli?</em> Bedenin gözüyle mi (Frenk, bireysel, buradan-bakınca), yoksa ruhun/Tanrı'nın gözüyle mi (kör, ezelî, öz)?</p>
+<p>Ve işte en sert bağlantı: <strong>Perspektif = ego = Şeytan'ın "ben"i.</strong> Perspektif resmi, dünyayı tek bir kişinin tek bir gözünden, tek bir noktadan resmeder; bireysel bakış açısını merkeze koyar, yüceltir. Şeytan'ın günahı da tam olarak budur: "ben Âdem'den üstünüm" diyerek ayrı, biricik benliğini diretmek. Frenk ressamı ile Şeytan aynı jesti yapar: bireysel "ben"i, bireysel bakış noktasını merkeze almak.</p>
+<p>Nakkaş ile derviş ise zıt jesti yapar: bireysel bakış noktasını Tanrı'nın her-yeri-gören, hiçbir-yerde-olmayan görüşünde eritmek. Düz, gölgesiz, perspektifsiz minyatür = benliğin ölümü = Tanrı'nın gözü. Derviş Tanrı'da erir (<em>fenâ</em>); minyatür de aynısını resimde yapar.</p>
+<p>Bu, senin "kardeş çatağı" tezinin tam kalbidir. İki gelenek aynı kökten (Yeni-Platoncu "Bir'den taşan ışık") çıkar; ayrıştıkları nokta tek bir soru: <strong>Tanrı tek bir bireysel insan yüzü alabilir mi?</strong> Hıristiyanlık (enkarnasyon) "evet" der — Tanrı <em>şu belirli</em> adam, İsa, oldu; o yüzden bireysel yüz, portre, bireysel benzerlik kutsaldır → perspektif, portre, ’ayn'ın yüceltilmesi. İslam (tevhid) "hayır" der — Tanrı'nın sureti, belirli bir yüzü yoktur → ezelî biçim, bireysel portrenin reddi, dhāt'ın önceliği.</p>
+<p>Yani <strong>resim üslubu kavgası, aslında teoloji kavgasıdır.</strong> Atın "o hep resmedilen ben miyim?" sorusu, kılık değiştirmiş enkarnasyon sorusudur. Katil (Zeytin) öldürür, çünkü tam bu yarığın içine düşmüştür: Frenk'in bireysel "ben"ine, ’ayn'a çekilir, ama bu onun ezelî biçime (dhāt'a) olan inancını tehdit eder. B14'teki körlük takıntısı bu yarığın belirtisidir. Cinayet, bir bakış açısı seçememenin — iki türlü görme arasında parçalanmanın — sonucudur.</p>
+<hr />
+<h2>Acımasız sonuç: zayıf halkalar ve sahne uyarısı</h2>
+<p>Şemalar zarif, ama zarafet beni (ve seni) kandırmasın. Dürüst olmam gereken üç nokta:</p>
+<p><strong>1. Altın yanlış sütunda olabilir.</strong> Para'yı "kaynak"a koydum, ama "suretim burada, kendim kesede" cümlesi imge/öz yarığını At ve Şeytan'dan bile çıplak kuruyor — yani aslında "öz"e ait olabilir. Onu kaynakta tutmamın gerekçesi <em>değerin ölçüsü / sahihlik-sahtelik</em> temasını görünür kılmaktı (altın sahtedir, sahteliği ortaya döker); bu temayı "ego/öz" başlığı altında kaybederdim. Yani bu, üçlü-üçlü simetriyi korumak için verdiğim <strong>estetik bir karar, entelektüel bir zorunluluk değil.</strong> Pamuk "bu altın benlik bölümüdür" derse haklı olur. Bunu bil ve savunmaya hazır ol — ya da kabul et.</p>
+<p><strong>2. İki Abdal'ın "fenâ" okuması en spekülatif halka.</strong> Bölüm açıkça "benliğin erimesi"nden söz etmez; ben bunu "Biz" zamiri + dervişlik + Şeytan'a simetri üzerinden kurdum. Güzel bir dramaturjik figür ama metinsel dayanağı diğer sekizden zayıf. Sahnede işe yarar, ama "metin böyle diyor" deme; "ben böyle okuyorum" de.</p>
+<p><strong>3. B1 (ölü/kurban) şemada yok.</strong> Bilerek dışarıda bıraktım: o bir meddah-imgesi değil, gerçek bir ölünün sesi. Ama "ölünün konuşması" da bir ’ayn meselesidir. Şu an sessizce eksik. Önerim: B1'i şemaya bir nesne olarak ekleme; onu <strong>’ayn sorusunu <em>açan prolog</em></strong> olarak konumla — meddah daha sahneye çıkmadan, bir ceset "ben"den söz ederek soruyu ortaya atar, meddah sonra onu formel hale getirir.</p>
+<p>Ve en büyük uyarı — <strong>şema bir bilim insanının diyagramıdır, sahne değil.</strong> Üç temiz sütun kâğıtta güzel durur; ama meddah sahnede kayıttan kayda makine gibi geçmez. Tehlike şu: 3×3'ün zarafeti seni mekanik bir sahnelemeye sürükleyebilir — "şimdi göz modu, şimdi kaynak modu". Gerçek sınav entelektüel değil, duyusal: Seyirci Ölüm'ün üzerine kilitlenen gözüyle Kırmızı'nın taşan pınarı <em>arasındaki farkı bedeninde hissediyor mu?</em> Hissetmiyorsa, şema sadece entelektüel süs olur. ’ayn'ın üç yüzünü ayrı kutular gibi değil, oyuncunun içinde <em>kayarak</em> geçtiği bir yelpaze gibi düşün. Şeytan'dan Abdal'a geçiş ego'dan fenâ'ya bir <em>kayıştır</em>, bir düğme değil.</p>
+<p>Son olarak, iki levhayı birlikte okumandan çıkan somut sahne kararı: metronom aslında <strong>iki kümede</strong> çalışıyor — Köpek'ten At'a kadar bir <em>kuruluş</em> turu (göz-kaynak-öz ilk geçiş), sonra B35–B47 arası imgenin 12 bölüm boyunca susması (soruşturmanın kızıştığı koridor), sonra Şeytan-Abdal-Kadın ile bir <em>çözülüş</em>. Meddah yapın tek bir ritim değil; nefes alıp veren iki evre. Bunu sahne planına ayrı bir eksen olarak koy.</p></div></details>
+ <details class="report reveal"><summary><span class="rk">07</span><span class="rt">ʿAyn şeması — kavramsal denetim</span><span class="plus">+</span></summary><div class="page"><h1>’Ayn Şemasının Kavramsal Denetimi</h1>
+<h3><em>Benim Adım Kırmızı</em> uyarlaması · terim doğrulama ve kaynakça raporu</h3>
+<p>Bu rapor, ’ayn şemasında kullandığım kavramları tek tek doğruluyor, aralarındaki ilişkiyi bir soykütüğü olarak kuruyor ve şemada düzeltilmesi gereken bir terim hatasını işaretliyor. Sonunda kaynakça var. Birincil kaynakları (metinlerin kendisi) ikincil kaynaklardan (akademik çalışmalar) ayırdım; sayfa numarası vermedim, çünkü onları burada doğrulayamam — ekibin künyeleri teyit etmeli.</p>
+<hr />
+<h2>1. Özet hüküm</h2>
+<table>
+<thead>
+<tr>
+<th>kavram</th>
+<th>şemadaki kullanım</th>
+<th>doğruluk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>’ayn = göz / kaynak-pınar / öz (üç anlam)</td>
+<td>üç eksenin temeli</td>
+<td><span class="ok">✓</span> sözlüksel olarak doğru</td>
+</tr>
+<tr>
+<td>a’yân-ı sâbite (sabit özler)</td>
+<td>"öz" ekseni</td>
+<td><span class="ok">✓</span> doğru, İbn Arabî'nin merkezî kavramı</td>
+</tr>
+<tr>
+<td>fenâ (benliğin erimesi)</td>
+<td>İki Abdal kutbu</td>
+<td><span class="ok">✓</span> kavram doğru (uygulaması yorum)</td>
+</tr>
+<tr>
+<td>İblis'in kibri/reddi</td>
+<td>Şeytan kutbu</td>
+<td><span class="ok">✓</span> Kur'anî + Sufî gelenekle doğru</td>
+</tr>
+<tr>
+<td>Plotinos / Yeni-Platoncu kök</td>
+<td>"kardeş çatağı" zemini</td>
+<td><span class="ok">✓</span> tarihsel olarak doğru</td>
+</tr>
+<tr>
+<td><strong>dhāt = "tümel mâhiyet"</strong></td>
+<td>At kartı + tanım şeridi</td>
+<td><span class="bad">×</span> <strong>HATA — doğrusu mâhiyye</strong></td>
+</tr>
+<tr>
+<td>haecceitas = ’ayn</td>
+<td>"öz" ekseni glossu</td>
+<td><span class="warn">!</span> kıyas; özdeşlik değil</td>
+</tr>
+<tr>
+<td>"kaynak" ekseni</td>
+<td>üç sütundan biri</td>
+<td><span class="warn">!</span> teknik değil, sözlüksel+tematik</td>
+</tr>
+</tbody>
+</table>
+<p>İki sağlam eksen (göz, öz) güçlü teknik zemine oturuyor. Bir terim hatası (dhāt→mâhiyye) var ve düzeltilmeli. İki nokta da dürüstçe "yorum/kıyas" diye işaretlenmeli.</p>
+<hr />
+<h2>2. Kavramların tek tek doğrulanması</h2>
+<h3>’ayn — üç anlam</h3>
+<p>Sözlüksel olgu sağlam: Arapça ’ayn aynı kökte (a) <strong>göz</strong>, (b) <strong>pınar/kaynak</strong>, (c) <strong>bir şeyin kendisi, tözü, somut bireyi</strong> demektir; çoğulu <em>a’yân</em> felsefede "somut bireysel varlıklar/özler" anlamında kullanılır ("’ayn al-şey" = şeyin ta kendisi). Bu üç anlamın aynı sözcükte toplanması bir kelime gerçeğidir.</p>
+<p>Ancak şemada bu üçünü "gizlice tek bir fikir" diye birleştirmem <strong>benim yorumsal sentezimdir</strong>, gelenekte böyle formüle edilmiş bir doktrin değil. Yine de keyfî değil: tasavvufta görme ile özün-müşahedesini birleştiren gerçek kavramlar var — <strong>’ayn al-yakîn</strong> (kesin görüş; Kur'an, Tekâsür 102:7, "’ilm al-yakîn"in 102:5 üstünde bir mertebe) ve <strong>’ayn al-kalb / basîret</strong> (kalp gözü, iç görü). Yani "doğru gören göz, şeyin özünü görür" fikri geleneğe yabancı değil; ama "göz+pınar+öz = tek birlik" üçlemesi benim dramaturjik kurgum. Raporda ve sahnede bunu "üretken bir okuma" diye sun, "gelenek böyle der" diye değil.</p>
+<h3>a’yân-ı sâbite — sabit/değişmez özler</h3>
+<p>"Öz" ekseninin asıl teknik dayanağı budur ve sağlamdır. İbn Arabî'de a’yân-ı sâbite, şeylerin Tanrı'nın ezelî bilgisindeki gerçeklikleridir: <strong>sübût</strong> (sabitlik) sahibidirler ama <strong>vücûd</strong> (dışsal varlık) sahibi değildirler — İbn Arabî'nin meşhur deyişiyle "varlığın kokusunu almamışlardır". Âlem, bu içsel özlerin dışa vurumudur. Her şeyin bir "sabit aynı" vardır; konuşan nesneler de bu yüzden bir "ben"e sahip olabilir. (Birincil: İbn Arabî, <em>Fusûsu'l-Hikem</em> ve <em>el-Fütûhâtü'l-Mekkiyye</em>. İkincil: William C. Chittick, <em>The Sufi Path of Knowledge</em>, 1989; Toshihiko Izutsu, <em>Sufism and Taoism</em>, 1983.)</p>
+<h3>dhāt ve mâhiyye — ŞEMADAKİ HATA</h3>
+<p>Şemada At kartında "Tümel at-formu (dhāt)" yazıyor; tanım şeridinde de "Soyut mâhiyet dhāt'tır" demişim. <strong>Bu yanlış.</strong> Doğru terim ayrımı şu:</p>
+<ul>
+<li><strong>mâhiyye</strong> (, "mâ hiye"den — "o nedir") = <strong>tümel mâhiyet, tümel doğa, "atlık"</strong>. Bir şeyin evrensel ne'liği.</li>
+<li><strong>dhāt</strong> = <strong>töz/zat/kendilik</strong>; çoğu zaman <em>bireysel</em> özü ya da "kendi"yi imler. "ez-Zâtü'l-ilâhiyye" = Tanrı'nın Zâtı (tekil, biricik — tümel değil). "bi-zâtihî" = "kendiliğinden, özünde".</li>
+</ul>
+<p>Yani "tümel atlık" <strong>mâhiyye</strong>'dir, dhāt değil. Bu sadece bir kelime değiştirme değil; dhāt çoğu bağlamda <em>bireysel</em> özü gösterdiği için, onu "tümel"e karşılık koymak kavramsal olarak ters. <strong>Düzeltme: At kartında ve tanım şeridinde dhāt → mâhiyye.</strong></p>
+<p>Üstelik At bölümünün asıl felsefî yuvası tam buradadır ve daha da güçlü bir bağ var: İbn Sînâ'nın ünlü <strong>"atlık" (farasiyye)</strong> örneği. İbn Sînâ, mâhiyye'yi kendinde ele alır: "Atlık, kendinde sadece atlıktır; kendinde ne tümeldir ne tekildir, ne birdir ne çoktur." (Birincil: İbn Sînâ, <em>eş-Şifâ</em>, İlâhiyyât, V. Makale.) Atın "o hep resmedilen ben miyim? — yine de aralarında bir birlik hissediyorum" sorusu, tam olarak bu "kendinde atlık" tartışmasıdır: tek tek resimlerin üstündeki birlik = atlığın kendisi (mâhiyye); o resimlerin Tanrı bilgisindeki ezelî karşılığı = ’aynı. Sahne notu için: At'ın metafiziği İbn Arabî'den önce <strong>İbn Sînâ</strong>'ya dayanır.</p>
+<h3>haecceitas — kıyas, özdeşlik değil</h3>
+<p>Şemada "öz" eksenini "bireysel öz · haecceitas" diye glosladım. <strong>haecceitas</strong> ("bu-luk", thisness) Duns Scotus'un bir varolanı <em>bireyleştiren</em> ilkesidir. a’yân-ı sâbite ile benzer (ikisi de bireysel gerçekliği imler) ama <strong>özdeş değil</strong>: Scotus'un haecceitas'ı <em>fiilen var olan</em> bir tözü bireyleştirir; a’yân-ı sâbite ise henüz varlık almamış, Tanrı bilgisindeki ezelî gerçekliklerdir (sübût var, vücûd yok). Bu yüzden a’yân, Scotus'tan çok <strong>Platoncu idealar (ama bireyselleşmiş)</strong> ile ya da Leibniz'in Tanrı zihnindeki "mümkünleri" ile akrabadır. Karşılaştırmalı felsefe bu paralelleri kurar (Izutsu'nun yöntemi böyledir), ama hepsi <em>kıyas</em>tır. Şemada haecceitas'ı çağrışımsal bir köprü olarak bırakmak meşru; ama "İbn Arabî'nin kavramı haecceitas'tır" dersen Pamuk haklı olarak itiraz eder. <strong>Düzeltme: haecceitas'ı "kıyas" olarak konumla.</strong></p>
+<h3>fenâ / bekâ</h3>
+<p>İki Abdal kutbunda kullandığım fenâ kavramı doğru: tasavvufta benliğin Tanrı'da yok oluşu (fenâ), ardından O'nda baki kalış (bekâ). (Birincil: Kuşeyrî, <em>er-Risâletü'l-Kuşeyriyye</em>. İkincil: Annemarie Schimmel, <em>Mystical Dimensions of Islam</em>, 1975.) Kavram doğru; ama bu kavramı İki Abdal bölümüne <em>bağlamam</em> yorumdur — bölüm açıkça "fenâ" demez, ben "Biz" zamiri + dervişlik + Şeytan'a simetri üzerinden kurdum. (Bunu zaten en spekülatif halka diye işaretlemiştim; burada da öyle kalıyor.)</p>
+<h3>İblis / Şeytan</h3>
+<p>Şeytan kutbu sağlam. Kur'an'da İblis, Âdem'e secde emrini kibirle reddeder: "Ben ondan üstünüm; beni ateşten, onu çamurdan yarattın." (Kur'an, A'râf 7:12; Sâd 38:76.) Bu, bireyselleşmiş, eğilmeyen "ben"in ve <strong>kibr</strong> (gurur) günahının arketipidir. Ayrıca tasavvufta paradoksal, "trajik İblis" geleneği vardır — Hallâc'ın <em>Kitâbü't-Tavâsîn</em>'inde İblis, yalnızca Tanrı'ya secde etmek istediği için secdeyi reddeden bir tevhid âşığı olarak okunur; Attâr ve Ahmed Gazâlî de bu çizgidedir. (İkincil: Peter J. Awn, <em>Satan's Tragedy and Redemption: Iblīs in Sufi Psychology</em>, 1983.) Pamuk'un Şeytan bölümü bu trajik-İblis tonunu taşır; "kendime inanırım" repliği tam da bu geleneğe oturur.</p>
+<hr />
+<h2>3. Kavramlar arası ilişki — bir soykütüğü</h2>
+<p>Şemanın altındaki kavramlar dağınık değil; tek bir tarihsel zincirin halkaları. Sırasıyla:</p>
+<p><strong>(a) Plotinos (MS ~270).</strong> Her şey "Bir"den (to Hen) taşar: Bir → Akıl (Nous) → Ruh (Psyche) → kozmos. (Birincil: Plotinos, <em>Enneadlar</em>.) Bu, hem Batı hem İslam kolunun ortak atasıdır — senin "kardeş çatağı" tezinin başlangıç noktası.</p>
+<p><strong>(b) Arapçaya geçiş.</strong> Plotinos'un <em>Enneadlar</em>'ından parçalar, yanlışlıkla Aristoteles'e atfedilen <strong>"Aristoteles'in Teolojisi" (Uthûlûciyâ)</strong> adıyla Arapçaya çevrildi ve İslam Yeni-Platonculuğunu kurdu. (İkincil: Peter Adamson, <em>The Arabic Plotinus</em>, 2002.) el-Kindî çevresi bunu devraldı.</p>
+<p><strong>(c) İbn Sînâ.</strong> Buradan emanationist kozmoloji (On Akıl) ve asıl olarak iki ayrım çıkar: <strong>mâhiyye (mâhiyet) ≠ vücûd (varlık)</strong>. Mâhiyye kendinde ne tümel ne tekildir — ünlü "atlık" örneği. (Birincil: İbn Sînâ, <em>eş-Şifâ</em>, İlâhiyyât.) Resim tartışmasının "tek tek at mı, atlık mı" sorusu doğrudan buraya bağlanır.</p>
+<p><strong>(d) İbn Arabî.</strong> Emanation + Tanrı'nın bilgisi birleşir ve <strong>a’yân-ı sâbite</strong> doğar: şeylerin Tanrı zihnindeki ezelî, bireysel gerçeklikleri. (Birincil: <em>Fusûs</em>, <em>Fütûhât</em>; İkincil: Chittick 1989, Izutsu 1983.) "Öz" ekseninin kalbi budur.</p>
+<p><strong>(e) İki kola ayrılış.</strong> Aynı Plotinosçu kökten Batı kolu (Augustinus → Pseudo-Dionysios → Ficino) ve İslam kolu (el-Kindî → İbn Sînâ → Sühreverdî → İbn Arabî) çıkar. Ayrıştıkları nokta tek bir doktrin: <strong>Tanrı tikel bir insan yüzü alabilir mi?</strong> Enkarnasyon "evet" der (tikel suret kutsaldır → portre, perspektif); tevhid "hayır" der (suret yok → ezelî biçim). Resim üslubu kavgası, bu teolojik yarığın görsel hâlidir.</p>
+<p><strong>Eksenler arası ilişkiye dair kritik dürüstlük:</strong> Şemada "kaynak" ile "öz"ü iki ayrı sütun yaptım, ama İbn Arabî'nin metafiziğinde bunlar <strong>tek kavramın iki yüzü</strong>dür: a’yân-ı sâbite hem şeyin bireysel <em>özü</em>dür hem de gerçekliğinin <em>kaynağı/menşei</em>. Yani teknik olarak "kaynak" ayrı bir kategori değil; ben onu <strong>dramaturjik berraklık</strong> için ayırdım (o bölümler tematik olarak farklı kümeleniyor: Ağaç'ın kopuşu, Kırmızı'nın her-yerdeliği, Para'nın değeri). Dahası "kaynak" ekseni, "öz" gibi sağlam bir teknik terime (a’yân) değil, ’ayn'ın <strong>sözlüksel "pınar" anlamına + bölümlerin temasına</strong> dayanır. Bu yüzden üç eksenin en zayıf zeminli olanı "kaynak"tır. Pamuk bunu sorarsa: "göz" ve "öz" teknik, "kaynak" sözlüksel-tematik bir köprü — kabul et.</p>
+<hr />
+<h2>4. Şemaya etkisi ve yapılacak düzeltmeler</h2>
+<ol>
+<li><strong>dhāt → mâhiyye.</strong> At kartında "Tümel at-formu (dhāt)" → "Tümel atlık (mâhiyye)". Tanım şeridinde "Soyut mâhiyet dhāt'tır" → "Soyut tümel = mâhiyye; bireysel gerçeklik = ’ayn (ezelî karşılığı a'yân-ı sâbite)". <em>(Bu turda posterleri bu düzeltmeyle yeniden bastım.)</em></li>
+<li><strong>İbn Sînâ'yı görünür kıl.</strong> At kartının dipnotu artık atlığı İbn Sînâ'nın "farasiyye"sine bağlayabilir — At'ın metafiziği İbn Arabî'den önce İbn Sînâ'dır.</li>
+<li><strong>haecceitas = kıyas.</strong> "Öz" ekseni glossunda haecceitas'ı çağrışım olarak bırak, özdeşlik diye değil.</li>
+<li><strong>"kaynak" ekseni</strong> sunumda "sözlüksel-tematik köprü" diye nitelensin; "öz" ile teknik olarak iç içe olduğu belirtilsin.</li>
+</ol>
+<hr />
+<h2>5. Sınır notu</h2>
+<p>Bu rapordaki kavram tanımları alanın standart bilgisine dayanıyor; künyeleri (özellikle baskı/sayfa) ekibin teyit etmesi gerekir. Birincil kaynaklar fikrin <em>kendisini</em> taşır; ikincil kaynaklar erişilebilir doğrulama içindir. Bir terim hatası (dhāt) buldum ve düzelttim; geri kalan kavramlar doğru, iki nokta ise "yorum/kıyas" olarak işaretlendiğinde dürüst. Şemanın gücü, kavramların metne <em>zorlanmamış</em> olmasında: At gerçekten mâhiyye/’ayn'ı, Şeytan gerçekten kibri, Ağaç gerçekten kopuşu konuşuyor — ben üstüne etiket koymadım, metindeki sesi adlandırdım.</p>
+<hr />
+<h2>Kaynakça</h2>
+<p><strong>Birincil</strong></p>
+<ul>
+<li>Kur'an: A'râf 7:11–12; Sâd 38:71–78 (İblis'in secdeyi reddi); Tekâsür 102:5–7 (’ilm/’ayn al-yakîn).</li>
+<li>Plotinos, <em>Enneadlar</em> (özellikle Bir–Akıl–Ruh sudûru).</li>
+<li><em>Aristoteles'in Teolojisi</em> (Uthûlûciyâ) — Arapça Plotinos derlemesi.</li>
+<li>İbn Sînâ, <em>eş-Şifâ</em>, İlâhiyyât (mâhiyye/vücûd ayrımı; "atlık" örneği).</li>
+<li>İbn Arabî, <em>Fusûsu'l-Hikem</em> ve <em>el-Fütûhâtü'l-Mekkiyye</em> (a’yân-ı sâbite).</li>
+<li>Hallâc, <em>Kitâbü't-Tavâsîn</em> (trajik İblis).</li>
+<li>Kuşeyrî, <em>er-Risâletü'l-Kuşeyriyye</em> (fenâ/bekâ).</li>
+</ul>
+<p><strong>İkincil</strong></p>
+<ul>
+<li>William C. Chittick, <em>The Sufi Path of Knowledge: Ibn al-’Arabī's Metaphysics of Imagination</em> (SUNY Press, 1989).</li>
+<li>Toshihiko Izutsu, <em>Sufism and Taoism: A Comparative Study of Key Philosophical Concepts</em> (1983).</li>
+<li>Annemarie Schimmel, <em>Mystical Dimensions of Islam</em> (1975).</li>
+<li>Peter J. Awn, <em>Satan's Tragedy and Redemption: Iblīs in Sufi Psychology</em> (1983).</li>
+<li>Peter Adamson, <em>The Arabic Plotinus: A Philosophical Study of the "Theology of Aristotle"</em> (2002).</li>
+<li>(Bireyleşme/haecceitas için) Duns Scotus üzerine standart literatür.</li>
+</ul></div></details>
+ <details class="report reveal"><summary><span class="rk">08</span><span class="rt">ʿAyn ve ayna — alegori ve anlatı</span><span class="plus">+</span></summary><div class="page"><h1>’Ayn ve Ayna</h1>
+<h3><em>Benim Adım Kırmızı</em> uyarlaması · göz–ayna alegorisi ve anlatısı</h3>
+<p>Bu rapor üç şey yapıyor: (1) ’ayn ile ayna arasındaki ilişkinin gerçekte ne olduğunu — ve ne <em>olmadığını</em> — dürüstçe saptıyor; (2) tasavvuftaki ayna metafiziğini açıyor; (3) romanın metninde aynanın nerede, nasıl çalıştığını gösterip bundan çıkan sahne anlatısını kuruyor. Kaynakça ve sınır notu sonda.</p>
+<hr />
+<h2>1. Önce sert uyarı: ayna, ’ayn'dan gelmez</h2>
+<p>Masada birinin "ayna, ’ayn'ın aynısıdır, aynı kökten" demesi çok olası — ve <strong>yanlış</strong>. İkisi benzer görünür, ikisi de görmeyle ilgilidir, ama köken olarak akraba değildir:</p>
+<ul>
+<li><strong>’ayn</strong> Arapçadır, Sami kökü ’-y-n; "göz / pınar / öz" demektir.</li>
+<li><strong>ayna</strong> Türkçeye Farsçadan geçti: <strong>âyîne</strong>, "ayna". İran kökenli, ayrı bir sözcük.</li>
+</ul>
+<p>İkisi <em>yanlış dost</em> (false friend) — benzerlik rastlantısaldır. İlginç olan şu: Arapçanın <em>kendi</em> ayna sözcüğü olan <strong>mir'ât</strong> "görmek" kökünden (r-e-y; <em>raâ</em> "gördü", <em>ru'yet</em> "görüş") gelir — yani "görme aleti" demektir. Farsça âyîne de İranî bir "görme/biçim" köküne bağlanır. Dolayısıyla iki dilde de "ayna" sözlüksel olarak bir <em>görme aletidir</em>, ama "göz" (’ayn) ayrı bir köktür. Göz ile ayna kavramsal ikizdir; sözcüksel kardeş değildir.</p>
+<p>Bu yüzden ’ayn–ayna ilişkisi bir <strong>etimoloji</strong> değil, bir <strong>alegori</strong>dir — ve alegori olarak son derece gerçek, derin ve tasavvuf edebiyatının tam göbeğindedir. Sahnede "alegori" de, "akrabalık" deme.</p>
+<hr />
+<h2>2. Tasavvufta ayna: kâinat bir aynadır</h2>
+<p>Ayna, İslam tasavvufunun en yüklü imgesidir. Çekirdek fikir şu meşhur kutsî hadiste özetlenir: <em>"Gizli bir hazineydim, bilinmek istedim, bu yüzden âlemi yarattım."</em> (Hadisin senedi zayıf/tartışmalı sayılır; ama tasavvuf metafiziğinin temel taşıdır.) Yani Tanrı, kendini görüp bilmek için âlemi bir <strong>ayna</strong> olarak yaratır. Âlem, ilahi isimlerin yansıdığı cilalı bir yüzeydir.</p>
+<p>İbn Arabî bunu <em>Fusûsu'l-Hikem</em>'in Âdem bölümünde kurar: Tanrı kendi isimlerini topluca görebileceği bir nesne diler; kâinat henüz <em>cilasız</em> bir aynadır; <strong>İnsan-ı Kâmil</strong> (Olgun İnsan) o aynanın cilalanmasıdır — onunla ayna parlar ve Tanrı kendini orada seyreder. (Birincil: İbn Arabî, <em>Fusûs</em>. İkincil: Chittick, <em>The Sufi Path of Knowledge</em>, 1989.)</p>
+<p>İşte burada göz ile ayna tek imgede birleşir, ve bu birleşme bir <strong>kelime mucizesi</strong>yle taçlanır: Arapçada gözbebeğine <strong>"insân el-’ayn"</strong> — <em>gözün insanı/insancığı</em> — denir; çünkü birinin gözbebeğine bakınca orada yansıyan küçük bir insan figürü görürsün. Türkçesi de aynı şeyi söyler: <strong>"gözbebeği"</strong> — gözün içindeki küçük bebek/figür. Yani gözbebeği, gözün içindeki <em>ayna</em>dır: bakanın orada yansıdığı yer. İbn Arabî, İnsan-ı Kâmil'i kâinat-gözünün <em>bebeği</em> (insân) sayar — Tanrı'nın âlemi onun aracılığıyla gördüğü nokta. Böylece <strong>göz (’ayn) + insan/bebek (insân) + ayna (yansıma)</strong> tek bir görüntüde toplanır.</p>
+<p>Üç ilişki daha:</p>
+<ul>
+<li><strong>Karşılıklı ayna.</strong> Tanrı, kulun kendi gerçekliğini (sabit aynını) gördüğü aynadır; kul da Tanrı'nın isimlerini gördüğü aynadır. Görme çift yönlüdür.</li>
+<li><strong>Öz = ayna.</strong> Her sabit öz (a’yân-ı sâbite), ilahi tecelliyi <em>kendi istidadınca</em> (kapasitesince) yansıtır — tek ışığı farklı farklı yansıtan, farklı renk ve biçimde aynalar gibi. Yani bir önceki şemadaki "öz" ekseni, aslında bir <em>ayna</em> eksenidir: ’ayn (öz) ile ayna burada teknik olarak da birleşir.</li>
+<li><strong>Kalp aynası.</strong> Sufi'nin işi kalbini dünyanın pasından (sadâ) cilalamaktır ki ilahi nuru yansıtsın. (al-Gazâlî, <em>İhyâ</em>; Schimmel, <em>Mystical Dimensions of Islam</em>, 1975.)</li>
+</ul>
+<p>Bunun en bilinen anlatısı Mevlânâ'nın <em>Mesnevî</em>'sindeki <strong>Çinli ve Rum ressamlar</strong> yarışıdır: Çinliler duvarı bin bir nakışla bezer; Rumlar (Anadolu Rumları) kendi duvarlarını ayna gibi parlatır. Perde kalkınca Rumların cilalı duvarı, Çinlilerin nakşını daha da parlak yansıtır. Mevlânâ'nın dersi: Sufiler <em>cilalayanlardır</em> — bilgi/imge biriktirmezler, kalp-aynasını parlatıp ilahi olanı doğrudan yansıtırlar. Bu, romanın nakkaş–Sufi gerilimini ve <strong>kör ustanın = mükemmel cilalı ayna</strong> olduğunu önceden söyler.</p>
+<hr />
+<h2>3. Romanda ayna: Pamuk göz ile aynayı bizzat birleştiriyor</h2>
+<p>Bu alegori romana dışarıdan giydirilmiyor; Pamuk aynayı tam da yük taşıyan bölümlere yerleştirmiş. Dört kümede:</p>
+<p><strong>(a) Göz = ayna (metafizik çekirdek).</strong> Şeküre, Frenk etkisini anlatırken resimde gözlerin artık <q>ışığı ayna gibi yansıtan ve kuyu gibi emen</q> gözler olduğunu söyler (B26). Göz hem <em>yansıtır</em> (ayna, verir) hem <em>emer</em> (kuyu, alır). Kuyu önemli: ilk bölümde ceset bir <em>kuyu</em>nun dibindedir (B1); göz hem ayna (hayat/yansıma) hem kuyu (ölüm/yutma). Drama bu ikisi arasında yaşar.</p>
+<p><strong>(b) Cila ve kusur aynası (zanaat).</strong> Nakkaşlar aynayı bir <em>doğruluk aleti</em> olarak kullanır: Kelebek sayfanın endamını aynada denetler (B12); Zeytin, <q>göz alışkanlığından kurtulayım diye</q> sayfayı aynaya tutar, çünkü ters görüntüde gizli <strong>kusurlar</strong> birden görünür (B57). Ayna, üslubun/imzanın saklandığı kusuru ifşa eden şeydir — yani "üslup-imza-kusur" ekseninin aletidir.</p>
+<p><strong>(c) Narkissos aynası (Frenk tuzağı).</strong> Katil, gizlediği aynayı çıkarır, kendi yüzüne bakar ve kömür kalemiyle <strong>kendi portresini</strong> çizmeye çalışır; ama kâğıttaki yüzün <q>aynadaki yüzüme</q> benzemediğini görünce gözleri sulanır (B46). Sonra yine: günlerce silip bozar, çünkü resim onu <q>bütün bir âlemin merkezine</q> yerleştirir (B58). Bu, Frenk üslubunun çekirdeğidir: bireysel sureti yakalama arzusu — kendi yansımasına âşık olan Narkissos. (Pamuk "Narkissos" demez; bu benim koyduğum mercek. Fars şiirinde de göz çoğu kez <em>nergis</em>tir — ama o çiçek-göz mazmunudur, Yunan miti değil; karıştırma.)</p>
+<p><strong>(d) Körleştiren ayna (doruk).</strong> Üstat Osman, fildişi bir aynada <strong>kendi gözlerini seyreder</strong>; <q>gözbebeklerimi aynadan hiç ayırmadan</q> eli kendiliğinden iğneyi bulur — ve aynaya bakarak kendini kör eder (B51). Aynanın çerçevesindeki beyit, bakana sonsuz güzellik, aynaya sonsuz ömür diler. Sahne baş döndürücü: gözbebeği (gözün içindeki ayna) ile gerçek ayna, körleşme anının <em>tam içinde</em> buluşur — Osman kendi gözünü aynada izlerken o gözü yok eder. Kendine bakma aynasını reddedip iç aynaya (mana'ya) çekilir.</p>
+<hr />
+<h2>4. Anlatı: aynanın yönü</h2>
+<p>Bütün bunlardan tek bir alegorik anlatı çıkıyor, ve sahnenin omurgası bu olabilir:</p>
+<p><strong>Görmek, yansıtmaktır. Resim, tutulan bir aynadır. Asıl mesele aynanın hangi yöne çevrildiğidir.</strong></p>
+<ul>
+<li><strong>Kendine dönük ayna</strong> → Frenk portresi, Narkissos, kibir. Katil kendi yüzünü çizer, kendini âlemin merkezine kor (B46, B58). Bu ayna seni kendi <em>suretine</em> (dış yüzeye) hapseder. Perspektifle aynı jest: tek bir benin, tek bir gözün bakışı. Şeytan'ın "ben"i de buradadır.</li>
+<li><strong>Tanrı'ya dönük / boşaltılmış ayna</strong> → cilalanmış kalp, kör usta, ezelî biçimler. Osman kendi gözünü aynada izleyip iğneyle yok eder (B51): dış aynayı (suret) reddedip iç aynayı (mana) seçer. <strong>Körlük = artık ne kendini ne dünyanın yüzeyini yansıtan, yalnızca içe kazınmış ezelî nuru yansıtan saf ayna olmak.</strong> Dervişin fenâsıyla aynı: ayna o kadar temizlenir ki üzerinde "ben" kalmaz.</li>
+</ul>
+<p>İki ayna arasındaki köprü de Şeküre'nin cümlesidir (B26): göz hem <strong>ayna</strong> (yansıtır, verir, hayat) hem <strong>kuyu</strong> (emer, alır, ölüm). Romanın açılışı bir kuyunun dibindeki ölüdür; kapanışı annenin sesidir. Yani göz-ayna ekseni, romanın görme→kör-görü, suret→mana, ben→fenâ yayının <em>görsel</em> adıdır. Aynı yay, tek imgede: <strong>aynanın yönü.</strong></p>
+<hr />
+<h2>5. Sahne payı</h2>
+<p>Somut bir sahne fikri olarak: <strong>ayna, uyarlamanın fiziksel motifi olabilir.</strong> Frenk sahnelerinde ayna karaktere <em>kendini</em> gösterir (portre, kibir, Narkissos); Osman'ın doruğunda aynı ayna körleşmenin eşiği olur; meddahın imge-anlatıcıları ise birer <em>öz-ayna</em>dır — her nesne, ’ayn'ını (özünü) seyirciye bir ayna gibi tutar. Tek bir nesne — bir el aynası — bütün bu anlamları taşıyabilir: berber aynası (B2, B11, gündelik), nakkaşın kusur aynası (B57), katilin Narkissos aynası (B46), Osman'ın körleştiren aynası (B51). Aynı obje, her elde başka bir metafizik.</p>
+<p>Bir uyarı: sahnede gerçek ayna kullanmak görsel olarak güçlü ama <em>kolay</em> bir semboldür; klişeye düşme riski yüksek. Ayna ancak <em>yönüyle</em> anlam taşırsa (kime/neye çevrildiği) iş görür; "ayna = derinlik" diye dekoratif kullanılırsa, kırmızıya boğulmak kadar tembel olur. Aynayı bir fikir olarak kullan, bir aksesuar olarak değil.</p>
+<hr />
+<h2>6. Sınır notu</h2>
+<ul>
+<li><strong>Etimoloji:</strong> ayna ← Farsça âyîne; ’ayn ile akraba <em>değil</em>. Bunu kesin söyle. (Farsça âyîne'nin tam İranî kökünü iddia etme; "İran kökenli, görme/biçimle ilişkili" yeter.)</li>
+<li>"Gizli hazine" hadisinin senedi zayıf sayılır; "tasavvufun temel imgesi" de, "sahih hadis" deme.</li>
+<li>Narkissos ve kuyu-göz okumaları benim merceklerim; metinde ayna, gözbebeği, kuyu <em>var</em>, ama "Narkissos" yok.</li>
+<li>"insân el-’ayn" (gözbebeği = gözün insanı) klasik Arapça deyimdir ve İbn Arabî bunun üzerine oynar; gözbebeği–İnsan-ı Kâmil bağı onun yorumudur, lafzî bir doktrin değil.</li>
+<li>Künyeleri (özellikle Mesnevî'deki Çinli–Rum ressamlar ve Fusûs'un ilgili pasajları) baskı/sayfa düzeyinde teyit et.</li>
+</ul>
+<hr />
+<h2>Kaynakça</h2>
+<p><strong>Birincil</strong></p>
+<ul>
+<li>İbn Arabî, <em>Fusûsu'l-Hikem</em> (Âdem bölümü: kâinat-ayna, cila, İnsan-ı Kâmil; karşılıklı ayna).</li>
+<li>Mevlânâ, <em>Mesnevî</em>, I. Defter (Çinli ve Rum ressamların ayna yarışı).</li>
+<li>al-Gazâlî, <em>İhyâu Ulûmi'd-Dîn</em> (kalp aynası, cila/pas).</li>
+<li>"Küntü kenzen mahfiyyen…" (gizli hazine) kutsî hadisi — senedi tartışmalı.</li>
+</ul>
+<p><strong>İkincil</strong></p>
+<ul>
+<li>William C. Chittick, <em>The Sufi Path of Knowledge</em> (1989) — tecelli, istidad, ayna.</li>
+<li>Annemarie Schimmel, <em>Mystical Dimensions of Islam</em> (1975) — kalp-aynası, cila.</li>
+<li>(Gözbebeği = "insân el-’ayn" için) klasik Arapça sözlük geleneği.</li>
+</ul></div></details>
+
+ <details class="report reveal"><summary><span class="rk">09</span><span class="rt">Göz–kaynak–öz — ilişkinin derinleştirilmesi</span><span class="plus">+</span></summary><div class="page">
+<h1>Göz — Kaynak — Öz</h1>
+<p><em>ʿAyn'ın üçlü kaydının derinleştirilmesi: bir taksonomi değil, tek bir optik-ontolojik olay.</em></p>
+<p>Bu rapor bir öneriyle açılıyor ve gerekçesini sonuna kadar taşıyor: dosyanın merkezindeki <em>ʿayn</em> kavramını <strong>göz, kaynak, öz</strong> diye üç eşdeğer eksene yayan ilk modeli bırakalım. O model yanlış olduğu için değil, zayıf olduğu için. İddia şu — göz-kaynak-öz bir sınıflama cetveli değildir; tek bir olayın üç uğrağıdır. <strong>Öz</strong>, var olandır: suretin ardındaki asıl, arketip. <strong>Göz</strong>, ona erişen meleke. <strong>Kaynak</strong> ise üçüncü bir nesne ya da koordinat değil; özün göze görünür hâle geldiği <em>kanaldır</em> — yukarı akış, hazne, bağ. Kaynak'ın bu dosyada en cılız kayıt gibi durmasının sebebi de budur: o durağan bir <em>şey</em> değil, bir <em>edimdir</em>; ancak temsil edildiğinde, meddahın aracılık işinde görünür olur.</p>
+<blockquote><strong class="warn">Daha en baştan, dürüst çiviler.</strong> <em>ʿAyn</em> Pamuk'un terimi değildir; uyarlamanın yorum katmanıdır. Romanda "suret" sözcüğü yalnızca beş kez geçer. Savunabilir zemin kelime sayımı değil, görme–öz–arketip kaygısının metnin her dokusuna sinmiş yapısal varlığıdır. Alıntılanan her cümle birincil kaynaktan gelir; kavramsal çerçeve (İbn Arabî, Plotinos, Sühreverdî) ödünç bir mercektir.</blockquote>
+<h2>1 · Sözlük zemini ve onun sınırı</h2>
+<p>Arapça <em>ʿayn</em> (ع-ي-ن) çok-anlamlıdır ve bu çok-anlamlılık keyfî değil, birbirine bağlı bir alandır: <strong>göz</strong> (gören organ), <strong>kaynak/pınar</strong> (suyun çıktığı yer), <strong>öz/zat</strong> (şeyin tâ kendisi — <em>ʿaynü'ş-şey'</em>). Klasik sözlükler göz ile kaynağı aynı imgede birleştirir: ikisi de "fışkırma"dır. Öz/zat kaydı bir mecazî zincirle bağlanır (Lisânü'l-Arab; Lane). Ama çok-anlamlılık doktrin değildir: bir sözcüğün üç anlamı olması, o üçünün felsefî bir sistem kurduğunu kanıtlamaz. İşimiz bu üçlüyü romanın taşıyabileceği bir yapıya dönüştürmek.</p>
+<h3>Ve çatağın asıl gömülü olduğu yer: öz'ün kendi içinde ikiye yarılması</h3>
+<p><em>ʿAyn</em>'ın "öz" kaydı tek bir şey değildir. Dilbilgisi ve felsefe geleneğinde <em>aʿyān</em> "somut tikeller" demektir — tümelin (<em>küllî</em>) karşıtı, yani <em>bu-luk</em>. İbn Arabî'nin <em>aʿyān-ı sābite</em>'si ise tam tersine ilâhî ilimdeki <em>arketipleri</em> imler: sabit ama henüz varlık almamış tümel asıllar. İki okuma zıt yönlere çeker: biri <strong>tikel</strong>, öteki <strong>tümel</strong>. Bu bir kusur değil, armağandır: kardeş çatağı tezini taşımak için dışarıda iki medeniyet aramaya gerek yok — çatak tek bir kelimenin içinde duruyor. Batı <em>ʿayn</em>'ı tikele çeker (perspektif, biriciklik, Enkarnasyon); İslâm arketipe (<em>aʿyān-ı sābite</em>, tevhid). <strong>Tek koşul:</strong> hangi okumayı nerede çağırdığımı her seferinde işaretlemem gerekir.</p>
+<h2>2 · ÖZ — arketipin kaydı</h2>
+<p>Dokuz imge-anlatıcının hepsi tikel bir örnekten değil, kendi arketipinden konuşur. En saf ilanı Ağaç'tadır:</p>
+<blockquote>"Ben bir ağacın kendisi değil, manası olmak istiyorum."<br><em>— Ben Bir Ağacım</em></blockquote>
+<p>At bölümlerinde aynı kaygı üç ayrı cevaba ayrılır ve öz'e üç durma biçimi verir:</p>
+<blockquote>Zeytin: "Harika bir at resmi çizerken o harika at olurum ben." · Kelebek: "…harika bir at resmi nakşeden başka bir nakkaş olurum ben." · Leylek: "…ancak kendim olabilirim ben."<br><em>— Üstat Osman'ın üç çırağı</em></blockquote>
+<p>Zeytin atın <em>arketipinde</em> erir (tümel öz); Kelebek <em>ideal nakkaşa</em> dönüşebilir (aracılı öz); Leylek <em>kendinden</em> sıyrılamaz (tikel <em>ʿayn</em>, bu-luk). Dramaturjik bomba: tümel öze tümüyle eridiğini iddia eden Zeytin katildir; onu ele veren şey, tam da silmeye çalıştığı tikel <em>ʿayn</em>'ıdır. Öz'ün ilâhî zemini kör ihtiyar Heratlı ustanın ağzından söylenir: resimler "Allah'ın hatıralarından" yapılır — tikel gözün gördüğü değil, ilâhî ilimde sabit duran asıl. Bilgi tarafında karşılığı Sühreverdî'nin <em>ʿilm-i ḥuḍūrī</em>'sidir: huzûrî bilgide bilen ile bilinen <em>aynıdır</em>.</p>
+<h2>3 · GÖZ — ve onun ikiye katlanması</h2>
+<p>Görme romanın hâkim eksenidir. Kırmızı meseleyi kilitler: "Renk gözün dokunuşu… Yaşamak görmektir." Renk burada <em>gözün dokunuşu</em>dur — göz ile öz bir <em>temasta</em> buluşur. Ama <em>ʿayn</em>-göz hep ikiye katlanır: tasavvuf epistemolojisi <strong>dış göz</strong> ile <strong>iç göz</strong>'ü ayırır (<em>ʿayn al-qalb</em>, <em>baṣīra</em>, <em>çeşm-i dil</em>). Kuran kuru: kör olan gözler değil "göğüslerdeki kalplerdir" (Hac 22:46); "kalp gördüğünü yalanlamadı" (Necm 53:11). Arketipi gören dış göz değil iç gözdür; yapı kendi üstüne katlanır.</p>
+<h3>Körlük: gözün kaybı değil, iç gözün kemâli</h3>
+<p>Romanda körlük bir yoksunluk değil zirvedir. Üstat Osman'ın "has nakkaş" için üç ölçütü vardır — üslup-imza, zaman, körlük. En cisimli ânı Bihzâd'ın iğnesidir: iğnenin göze inişi <strong>göz'ün öz'e fiziksel çöküşüdür</strong> — dış görme silinir, geriye arketiple bir olmuş bakış kalır.</p>
+<blockquote><strong class="warn">İşaretli spekülasyon — fazla ileri gitme.</strong> Kübrevî–Simnânî renkli fotizmleri iç göz fikrini zenginleştirir; ama dokuz anlatıcıyı Simnânî'nin yedi <em>latîfe</em>'sine eşlemek — sayı bile tutmuyor (9'a 7) — neredeyse kesin aşırı yorumdur. Yalnızca genel iç-göz fikri için kullan, eşleme tablosu için değil.</blockquote>
+<h2>4 · KAYNAK — indirme ve yeniden konumlandırma</h2>
+<p>Açık konuşalım: <em>ʿayn</em>'ı literal "pınar/su" olarak okumanın romanda metinsel çapası yoktur; üç eşdeğer eksenden biri olarak "kaynak" <span class="bad">ölü ağırlıktır</span>. Ama indirdiğimiz yerde üç canlı işlev kalır, üçü de aynı şeye iner: <strong>kanal / hazne / bağ</strong>.</p>
+<h3>(a) Ontolojik kaynak</h3>
+<p>Kırmızı manifesto cümlesinde kaynak konumunu işgal eder: "…âleme 'ol' derim ve âlem benim kan rengimden olur." İlâhî yaratıcı buyruk (<em>kun</em>); Plotinos'taki <em>fayḍ</em>, Ekberî'deki <em>tecellî</em>. Ama bu bile <em>ilişkiseldir</em>: kendisinden <em>göze doğru</em> taşan kaynak.</p>
+<h3>(b) Suretler haznesi</h3>
+<p>En somut yerde Hazine-i Enderûn'dur: eski üstatların "Allah'ın hatıralarından" yaptığı atlarla dolu kitaplar. Devralınmış suretlerin deposu — her yeni çizginin karşısına konacağı arketip stoğu.</p>
+<h3>(c) Adli zemin</h3>
+<p>Kaynağı kurtaran asıl işlev. Üslup istemli bir imza değil, devralınan kalıbın istemsiz dönüşüdür ("Kusur üslubun anasıdır"). Üstat Osman Hazine'de bunu adli ilkeye çevirir: "…bir usta nakkaşın hiçbir kusuru temelsiz değildir." Katilin tikel <em>ʿayn</em>'ı (at burnundaki sapma) ancak <em>devralınmış suretler haznesine</em> karşı okununca okunaklıdır. Demek ki kaynak üçüncü bir bacak değil, <strong>menteşedir</strong>.</p>
+<h2>5 · Birlik — helioeidēs (güneş-biçimli göz)</h2>
+<p>Üçlüyü eriten tek taşıyıcı atıf. Plotinos, <em>Enneadlar</em> I.6.9: göz <em>güneş-biçimli</em> (<em>helioeidēs</em>) olmadıkça güneşi göremez. Yani kaynağı <strong>görmek</strong> için onun <strong>özünü</strong> paylaşman gerekir; hakikî görmede göz, kaynak ve öz <em>tek bir edimde</em> çakışır. Kökü Platon'un güneş–İyi benzetmesidir (Devlet VI 508b).</p>
+<blockquote><strong class="ok">Kardeş çatağı tezini bibliyografik olarak çiviler.</strong> Aynı Plotinos metni iki kanada akar. Batı: Ficino Enneadlar'ı Latince'ye çevirir (Floransa 1492), <em>De Amore</em>'de görme-aşk kuramını kurar. Doğu: Enneadlar Arapça'ya <em>Esûlûcyâ</em> olarak girer, Sühreverdî'nin nur metafiziğini besler (Adamson). Tek kök, iki gelişme — çatışma medeniyetler arası değil, ortak babanın iki çocuğu arasında.</blockquote>
+<h2>6 · Çatağın göz içindeki yeri</h2>
+<p><strong>Batı — yükseliş.</strong> Tikel, yerleşik göz köken ve ölçü olur; perspektifte kaçış noktası göz-noktasının aynasıdır; Tanrı yerleşik bir insan suretine girer (Enkarnasyon; <em>ʿayn</em> tikele çekilir).</p>
+<p><strong>İslâm — erime.</strong> Tikel göz silinmeli (körlük, iç göz); öze arketipe <em>dönüşerek</em> ulaşılır; yerleşik bakış açısı reddedilecek puttur (tevhid; <em>ʿayn</em>, <em>aʿyān-ı sābite</em>'ye çekilir).</p>
+<p><strong>Katil — trajik menteşe.</strong> Zeytin erimeyi iddia eder ama çizgisindeki silinemez bu-luk onu ele verir — Batı'nın kutbu İslâm disiplininin içinde patlar. Körlük doruğu finalde değil, katilin bölümündedir.</p>
+<p><strong>Şeküre — her iki geleneği de reddeden kapanış.</strong> Kendisini Çinli güzel gibi (arketip) çizmelerini ister — ama <em>ardında gerçek yüzü çıksın</em> diye; aynı anda resmin zamanı durdurmasını da. Minyatür yüzünü veremez (Çinli tipte eritir); Frenk resmi verebilir ama zamanı durduramaz. Doktriner yarığın <strong>insanî bedeli</strong>.</p>
+<h2>7 · Sahneye bağ — meddah, kaynağın kendisidir</h2>
+<p>Meddahın üç oyunculuk katmanı, göz-kaynak-öz üçlüsünün ta kendisidir:</p>
+<ul>
+<li><strong>Meddahın bedeni → göz'ün indiği yüzey.</strong> Seyircinin gözünün üzerine konduğu görünür araç.</li>
+<li><strong>İmgenin sesi → kaynak.</strong> Özden kulağa/göze uzanan kanal; aracılığın kendisi.</li>
+<li><strong>İmgenin <em>ʿayn</em>'ı → öz.</strong> Arketip, asıl-suret.</li>
+</ul>
+<p>Demek ki kaynak <em>eksik bir üçüncü oyuncu değildir</em>; meddahın sesi-olarak-kanalıdır, ve yalnızca oynanırken görünür olur. Durağan eksen olarak en zayıf görünmesinin sebebi buydu: o bir şey değil, bir edim. <strong>Zayıflık sandığımız şey, asıl bulgudur.</strong></p>
+<h2>8 · Acımasız hüküm</h2>
+<blockquote><strong class="ok">Kurşun geçirmez (taşıyıcı):</strong> (1) <em>ʿayn</em>'ın göz/kaynak/öz çok-anlamlılığı gerçek sözlük olgusudur. (2) Göz kaydı romanda ezici biçimde metinle desteklidir. (3) Öz kaydı imge-anlatıcıların konuşma konumudur. (4) <em>helioeidēs</em> üçlüyü tek edimde birleştirir ve kardeş-kök tezini bibliyografik olarak çiviler. (5) İç gözün özü görmesi; Bihzâd'ın iğnesi bunu cisimleştirir. (6) Adli iz: tikel <em>ʿayn</em>'ın kaynak-haznesine karşı okunması.</blockquote>
+<blockquote><strong class="warn">İşaretli spekülasyon (öyle bırak):</strong> (1) "Kaynak"ı eşdeğer üçüncü eksen tutmak: <strong>terk et</strong>, menteşe olarak konumla. (2) <em>ʿayn</em>-altın/para anlamı: süs, taşıyıcı değil. (3) <em>ayna</em> ≠ <em>ʿayn</em> (Farsça/Arapça ayrı kök); yalnızca alegori. (4) Dokuz anlatıcı ↔ Simnânî yedi <em>latîfe</em>: aşırı yorum. (5) Kaynağı kurtarma bir operasyondur — unutma.</blockquote>
+</div></details>
+ <details class="report reveal"><summary><span class="rk">10</span><span class="rt">Göz–kaynak–öz — ikinci geçiş: optik motor, fayḍ, üçleme tuzağı</span><span class="plus">+</span></summary><div class="page">
+<h1>İkinci Geçiş</h1>
+<p><em>Üçlünün optik motoru, fayḍ motoru ve bir tehlike — üçleme tuzağı. (09'un üstüne biner, tekrarlamaz.)</em></p>
+<p>09 üç şeyi çiviledi: göz–kaynak–öz bir taksonomi değil, tek bir optik-ontolojik olayın üç uğrağı; kaynak özün göze görünür olduğu kanal; <em>helioeidēs</em> ile kardeş çatağı tek kökte birleşir. Bu rapor üç noktada daha derine iner. <strong>Bir:</strong> üçlünün asıl zemini Yunan optiği değil, romanın kendi üç görüşüdür. <strong>İki:</strong> kaynağın motoru İbn Arabî'nin iki <em>fayḍ</em>'ıdır ve "kaynak bir şey değil, bir edimdir"i ispatlar. <strong>Üç:</strong> üçlünün kendisi bir tuzak taşır — üç sayısı Hıristiyan yüklüdür. Her bölüm soyut optiği <strong>sahnelenebilir bir bakış-konumuna</strong> çevirmekle yükümlü.</p>
+<h2>1 · Üçlünün asıl zemini: romanın kendi üç görüşü</h2>
+<p>Şemayı dışarıdan ithal bir optik kuramına yaslamaya gerek yok; romanın merkezinde zaten üçlü bir görme kuramı var. Pamuk iki geleneğin farkını tek cümleye sıkıştırır:</p>
+<blockquote>"Gözün görüverdiği her şeyi gözün görüverdiği gibi resmediyorlar. Onlar gördüklerini resmediyorlar, bizler ise baktığımızı."<br><em>— Frenk usûlü üzerine konuşma</em></blockquote>
+<p>İki fiil ayrışır: <strong>görmek</strong> (gözün edilgen aldığı, anlık görüntü) ve <strong>bakmak</strong> (kasıtla yönelinen nesne). Aynı ayrım daha keskin: insanı "…aklının gördüğü gibi değil, yeni usûllerle, gözün gördüğü gibi resmetmek." İşte üçlünün romandaki adları: <strong>gözün gördüğü</strong> = duyusal görüntü (GÖZ); <strong>aklın gördüğü</strong> = özün kavranışı (aracı meleke); <strong>Allah'ın gördüğü</strong> = arketipin ilâhî görüşü, mutlak pınar (ÖZ). Nakkaşın bütün uğraşı bu sonuncuya ulaşmaktır: "…nakış doğrudan Allah'ın hatıralarını aramak, âlemi onun gördüğü gibi görmektir."</p>
+<h3>Kaynağın en sağlam zemini: "Allah'ın gördüğü"</h3>
+<p>09'da kaynağı "varlığın fışkırdığı nokta" diye işaretlemiştik; bulanıktı. Şimdi yerine oturuyor: <strong>kaynak, romanın kendi diliyle "Allah'ın gördüğü"dür</strong>. Nakkaş bu pınara gözünü açarak değil, kapayarak — körlük ve hafıza yoluyla — ulaşır:</p>
+<blockquote>"Hatırlamak gördüğünü bilmektir. Bilmek, gördüğünü hatırlamaktır. Görmek, hatırlamadan bilmektir. Demek ki nakşetmek karanlığı hatırlamaktır."<br><em>— "Körlük ve Hafıza"</em></blockquote>
+<p>Kaynak bir <em>yer</em> değil bir <em>geçit</em>tir: ölümlü göz kapanmadıkça pınar açılmıyor.</p>
+<blockquote><strong class="ok">Zemin değişti — 09'a göre yükseltme.</strong> ʿAyn / göz–kaynak–öz hâlâ uyarlamanın yorum sözlüğü; ama artık şema <strong>Pamuk'un kendi koyduğu</strong> bir üçlünün (gözün / aklın / Allah'ın gördüğü) üstüne biniyor. Yorum katmanı metnin omurgasıyla hizalandığı için savunulabilirliği arttı.</blockquote>
+<h2>2 · Optik motor: intromisyon / extramisyon — ve istasyon-noktası</h2>
+<p>Pamuk'un üçlüsünün arkasındaki bilimsel iskele, ortaçağ optiğinin iki rakip kuramıdır; bunu açıkça <strong>karşılaştırma aparatı</strong> olarak kullanıyorum. <strong>Extramisyon</strong> (Platon, Eukleides, Galenos): gözden ışın çıkar, nesneyi yoklar — göz bir kaynaktır. <strong>İntromisyon</strong> (Aristoteles; kesin biçimde İbn el-Heysem): nesnenin sureti göze girer — kaynak nesnedir. İbn el-Heysem (<em>Kitâbü'l-Menâzır</em>) tartışmayı hem İslam dünyası hem de Latin perspektivistler (Bacon, Witelo, Pecham) üzerinden Batı için kapatır; Alberti'nin perspektifi (görme piramidi, tepe noktası göz) bunun üstüne kurulur — <strong>göz, mekânsal düzenin kaynağı yapılır</strong>.</p>
+<blockquote><strong class="ok">Kardeş çatağı tezinin ikinci bibliyografik çivisi.</strong> 09'da Plotinos metafizik eksende çatağı tek köke bağlıyordu; burada aynı çatak <strong>bilimsel eksende</strong> de tek köke bağlanıyor: İbn el-Heysem'in optiği. Aynı bilim iki kanada akar. <span class="warn">Bu argümanın sanat-tarihsel hâli büyük ölçüde Hans Belting'indir (<em>Floransa ve Bağdat</em>) — ona mal et, kendine değil.</span> Dramaturjinin fazlası iki şeydir: kör üçüncü seçenek ve meddah.</blockquote>
+<h3>Romanın kendi hâli daha keskin: fark, ışın-yönü değil, istasyon-noktasının yüksekliğidir</h3>
+<p>Pamuk meseleyi fiziksel bir konuma indirir. İbn Şakir Bağdat'ın yağmalandığı gün minareye çıkar; ondan önce Müslüman nakkaşlar bile dünyaya "Frenk kâfirinin bugün baktığı gibi", sokaktan bakıp resmederlerdi. Minarede her şey değişir:</p>
+<blockquote>"…âlemin Allah'ın gördüğü yerden, yukarıdan, ufuk çizgisi çizilerek ve içten bir acıyla resmedilmesini bu mutlu mucizeye borçluyuz."<br><em>— "Nakış ve Zaman", İbni Şakir</em></blockquote>
+<p>İki gelenek arasındaki fark bir <strong>bakış-yüksekliği</strong>dir: alçak (sokak, it, ölümlü göz, perspektif, Frenk) ile yüksek (minare, Allah'ın görüş yeri, ufuk çizgisi, zamansız, İslam). Üstelik İslam'ın yüksek bakışı ezelî değil, <strong>tarihsel bir kazanım</strong>dır — felaketten doğmuştur.</p>
+<blockquote><strong class="ok">Sahneye çeviri — bu bölümün asıl kazancı.</strong> "İntromisyonu" sahneleyemezsin; ama <strong>yüksekliği</strong> sahneleyebilirsin. Üç görme üç fiziksel konuma iner: (1) yer hizası / ölümlü göz — tek sandalye, sabit istasyon, Frenk; (2) yükseltilmiş / Allah'ın görüşü — minare, minyatürün kuş-bakışı, tek istasyonun yokluğu; (3) kapalı göz — kör usta, geçitsiz görü (<em>ʿilm-i ḥuḍûrî</em>). Mizansenin kendisi doktrindir.</blockquote>
+<h2>3 · Metafizik motor: iki fayḍ ve "kaynak bir edimdir"in kanıtı</h2>
+<p>Kaynağın ontolojik motoru İbn Arabî'de yerini bulur ve 09'un en kırılgan görünen iddiasını ispatlar. Akbarî sistemde iki taşma (<em>fayḍ</em>) vardır. <strong>el-Fayḍü'l-akdes</strong> (en kutsal taşma): <em>aʿyān-ı sābite</em>yi (sabit özler = ÖZ) ilâhî ilimde sabitler. <strong>el-Fayḍü'l-mukaddes</strong> (kutsal taşma): bu özlere dışsal, görünür varlık verir — onları göze açar. Taşmanın <em>kendisi</em> kaynaktır: bir hipostaz değil, saf fışkırış. Kırmızı bunu söyler: "…âleme 'ol' derim, âlem de olur." Üçlü, Akbarî inişin ta kendisi olur: <strong>öz</strong> (aʿyān-ı sābite) → <strong>kaynak</strong> (fayḍ, taşma edimi) → <strong>göz</strong> (zâhir). Allah'ın görmesi, taşmanın kendisidir. Ama tam burada üçlünün üç-lüğü şüpheli hâle gelir.</p>
+<h2>4 · Tehlike: üçleme tuzağı</h2>
+<p>Üç sayısı masum değildir; Hıristiyan yüklüdür. Göz–kaynak–öz'ü üç ayrı <strong>cisim</strong> gibi kurmak, tevhid çerçevesinin içine bir teslis kaçırma riskidir — kardeş çatağı tezinin önlemek için var olduğu bulanıklığın aynısı. Dürüst muhasebe: modelin en güçlü hâlinde <strong>iki</strong> ontolojik terim vardır (öz ve göz), kaynak ise aralarındaki <strong>ilişki / edim</strong>dir — üçüncü bir varlık değil. fayḍ bunu doğrular: o bir uknûm değil, taşmadır. Üçüncü terimi <em>sabitleme</em> eğiliminin kendisi Batılı imzadır: Latin ilâhiyatı Ruh'u üçüncü uknûm olarak hipostazlaştırır; perspektif kaçış noktasını üçüncü bir mahal olarak sabitler (Damisch). Tevhid tam bunu reddeder: üçüncüyü ilişkiye geri çökertir.</p>
+<blockquote><strong class="ok">Her iki raporun en sivri hükmü.</strong> 09'un bulgusu — "kaynak üçüncü bir eksen olarak yerinde durmuyor" — bir kusur <strong>değildir</strong>. Modelin, tevhidin üç-yapmayı reddedişini doğru kaydetmesidir. <strong>Zayıflık sandığımız şey, tezin kendini doğrulamasıdır.</strong> Batı üçüncüyü sabitler, İslam çökertir; modelimiz çökerttiği için İslamî çerçeveye sadıktır.</blockquote>
+<h3>Meddah uyarısı, keskinleştirilmiş</h3>
+<p>Bu yüzden <strong>kaynağı üçüncü bir oyuncu olarak sahneye koyma</strong>. Meddahın orta katmanı (imgenin sesi, aracılık) üçüncü bir beden değil; bedeni (göz-yüzeyi) ile <em>ʿayn</em>'ı (öz) <strong>birleştiren edim</strong>dir — birleştirmeyi yapan tek bir icracı. Göz/kaynak/öz için sahneye üç beden çıkarmak, teslisi sahnelemek olur. Üçünü birden tutan <strong>tek meddah</strong>, tevhidin kendisinin mizansenidir.</p>
+<h2>5 · Atölyenin somut kaynağı: silsile, kalıp, kaçak extramisyon</h2>
+<p>Nakkaşhanenin <strong>elle tutulur</strong> kaynağı: aktarım silsilesi (çırak ← usta ← Herat ← Bihzâd) ve örnek/kalıp kitabı. Cemâleddin-i Kazvînî meselesi bunu kurar: "At resmini atlara bakarak yapma, sanıldığı gibi Frenk üstatlarının buluşu değil, Kazvinli büyük üstat Cemalettin'in fikriydi ilk." Cemâleddin kör olur, iki elini kaybeder; gözünün önünde beliren atları yazdırır — üç yüz üç çizişin "her biri atın sol ön ayağından başlar". Bu standart başlangıç vuruşu <strong>aktarılan uzlaşım</strong>dır: kaynağın somut hâli. Uzlaşım kaynak olduğu için ondan <strong>sapma</strong> okunaklıdır — adli okumanın dayanağı budur:</p>
+<blockquote>"…Bunlardır bizim gizli işaretlerimiz: hepsi birbirini tekrarlar gibi duran atlar değil. Bir atın öfkesini ve hızını resmederken kendi öfkesi ve hızını…"<br><em>— gizli üslup-imza üzerine</em></blockquote>
+<p>2. bölümün optik diliyle: nakkaş saf bir <em>geçit</em> olmaya çalışır — "Allah'ın gördüğü"nü benliksiz aktarmaya. Ama eli, dışarı çıkan bir ışını ele verir: kendi tikel gözünün karıştığı bir <strong>kaçak extramisyon</strong>. Cinayet, salt intromisyon olması gereken yerde extramisyon tespit edilerek çözülür. Ve bu kozmik bir iddiadır: "…insan bir atı başka türlü resmetmeye başladığı zaman bütün âlemi de başka türlü görmeye başlar."</p>
+<blockquote><strong class="warn">İşaretli rezonans — fazla bastırma.</strong> Cemâleddin'in üç kitabı: <em>Atların Nakışı</em>, <em>Atların Akışı</em>, <em>Atların Aşkı</em>. Ortadaki "Akış", projenin "Belirme–Rizom–Akış" çerçevesiyle çekici bir tınısı var. Ama bu bir rezonanstır, romanın o çerçeveyi içerdiğinin kanıtı değil.</blockquote>
+<h2>6 · Şeküre, optik üzerinden: imkânsız bir görme talebi</h2>
+<p>Şeküre üç görmeyi <strong>aynı anda</strong> ister: (a) Çinli/arketip tipinde çizilmek; (b) ardından kendi tikel yüzünün belirmesi; (c) zamanı durduran Herat üslubu. Çeviri: (a) = "aklın/Allah'ın gördüğü"ne sadakat (tip); (b) = tikel <em>ʿayn</em>'ının yakalanışı = Frenk'in "gözün gördüğü"; (c) = zamansızlık. Üçü birden olmaz. Minyatür tip ile zamansızlığı verir ama biricik yüzü siler; Frenk portresi biricik yüzü verir ama <strong>ölümlü</strong> bir ânı dondurur — romanın tam da korktuğu çürüme. Şeküre'nin talebi optik olarak imkânsızdır; bu imkânsızlık doktrinel çatağın insanî bedelidir. Final'in ağırlığı buradan gelir, körlük doruğundan değil.</p>
+<h2>7 · Acımasız hüküm — bu katman için</h2>
+<blockquote><strong class="ok">Kurşun geçirmez (taşıyıcı):</strong> (1) Üçlü artık yalnız dramaturgun ithali değil; Pamuk'un kendi "gözün / aklın / Allah'ın gördüğü" üçlüsünün üstünde duruyor. (2) Kaynak = fayḍ = "Allah'ın gördüğü" = bir edim; iki bağımsız kaynakta (Akbarî + Pamuk) doğrulanıyor. (3) Yükseklik/istasyon-noktası çevirisi optiği sahnelenebilir kılıyor. (4) Portrenin "en büyük küfür" diye adlandırılması kardeş çatağını doktrinel menteşede çiviliyor.</blockquote>
+<blockquote><strong class="warn">İşaretli spekülasyon (öyle bırak):</strong> (1) İbn el-Heysem → perspektif → çatak optik ekseni büyük ölçüde Belting'in; fazlanı (kör üçüncü + meddah) ayır. (2) Nakış/Akış/Aşk ↔ Belirme-Rizom-Akış yalnızca tını. (3) "Kaçak extramisyon" Pamuk'un optiği değil, üstüne konan dramaturg metaforu. (4) Teslis / kaçış-noktası koşutluğu yapısal bir analojidir, "perspektif ilâhiyattır" sertliğine dönüşmesin.</blockquote>
+<blockquote><strong class="bad">Tek keskin uyarı:</strong> Optik malzeme <strong>zemindir, sahne içeriği değil</strong>. İntromisyonu oynayamazsın; yüksekliği, istasyon-noktasını, kapalı gözü oynarsın. Dramaturji optik dersi vermeye başladığı an başarısız olmuştur. Her optik iddiayı bir bakış-konumuna çevir ya da kes.</blockquote>
+</div></details>
+</div></section>
+
+<section id="malzemeler"><div class="wrap">
+ <div class="s-head reveal"><p class="eyebrow">teslimat</p><h2>Malzemeler</h2>
+  <p>Üretilen analitik ve görsel materyal seti.</p></div>
+ <div class="mats reveal"><div class="mat"><img src="./assets/img/thumb_motif_tr.jpg" alt="Motif ısı haritası"><div class="mc"><div class="mn">Motif ısı haritası</div><div class="md">A2 · 300 dpi · TR</div><div class="dlrow"><a class="dl" download="01_motif_haritasi_TR.pdf" href="./assets/files/01_motif_haritasi_TR.pdf">PDF</a><a class="dl" download="01_motif_haritasi_TR.png" href="./assets/files/01_motif_haritasi_TR.png">PNG</a></div></div></div><div class="mat"><img src="./assets/img/thumb_motif_en.jpg" alt="Motif heat map"><div class="mc"><div class="mn">Motif heat map</div><div class="md">A2 · 300 dpi · EN</div><div class="dlrow"><a class="dl" download="02_motif_map_EN.pdf" href="./assets/files/02_motif_map_EN.pdf">PDF</a><a class="dl" download="02_motif_map_EN.png" href="./assets/files/02_motif_map_EN.png">PNG</a></div></div></div><div class="mat"><img src="./assets/img/thumb_ayn_tr.jpg" alt="’Ayn şeması"><div class="mc"><div class="mn">’Ayn şeması</div><div class="md">A2 · 300 dpi · TR</div><div class="dlrow"><a class="dl" download="03_ayn_semasi_TR.pdf" href="./assets/files/03_ayn_semasi_TR.pdf">PDF</a><a class="dl" download="03_ayn_semasi_TR.png" href="./assets/files/03_ayn_semasi_TR.png">PNG</a></div></div></div><div class="mat"><img src="./assets/img/thumb_ayn_en.jpg" alt="’Ayn schema"><div class="mc"><div class="mn">’Ayn schema</div><div class="md">A2 · 300 dpi · EN</div><div class="dlrow"><a class="dl" download="04_ayn_schema_EN.pdf" href="./assets/files/04_ayn_schema_EN.pdf">PDF</a><a class="dl" download="04_ayn_schema_EN.png" href="./assets/files/04_ayn_schema_EN.png">PNG</a></div></div></div></div><div class="matfiles reveal"><div class="matfile"><div class="mn">Şemalar — derin anlam raporu</div><div class="md">05 · Markdown</div><div class="dlrow"><a class="dl" download="05_iki_sema_rapor_TR.md" href="./assets/files/05_iki_sema_rapor_TR.md">MD</a></div></div><div class="matfile"><div class="mn">’Ayn şeması — kavramsal denetim</div><div class="md">07 · Markdown + PDF</div><div class="dlrow"><a class="dl" download="07_ayn_kavram_rapor_TR.md" href="./assets/files/07_ayn_kavram_rapor_TR.md">MD</a><a class="dl" download="07_ayn_kavram_rapor_TR.pdf" href="./assets/files/07_ayn_kavram_rapor_TR.pdf">PDF</a></div></div><div class="matfile"><div class="mn">’Ayn ve ayna — alegori ve anlatı</div><div class="md">08 · Markdown</div><div class="dlrow"><a class="dl" download="08_ayn_ayna_rapor_TR.md" href="./assets/files/08_ayn_ayna_rapor_TR.md">MD</a></div></div><div class="matfile"><div class="mn">Lemmatize frekans</div><div class="md">06 · CSV · 6732 satır</div><div class="dlrow"><a class="dl" download="06_lemmatize_frekans.csv" href="./assets/files/06_lemmatize_frekans.csv">CSV</a></div></div><div class="matfile"><div class="mn">Göz–kaynak–öz — derinleştirme</div><div class="md">09 · PDF · 7 sayfa</div><div class="dlrow"><a class="dl" download="09_goz_kaynak_oz_derinlestirme_TR.pdf" href="./assets/files/09_goz_kaynak_oz_derinlestirme_TR.pdf">PDF</a></div></div><div class="matfile"><div class="mn">İkinci geçiş — optik · fayḍ · üçleme</div><div class="md">10 · PDF · 6 sayfa</div><div class="dlrow"><a class="dl" download="10_goz_kaynak_oz_ikinci_gecis_TR.pdf" href="./assets/files/10_goz_kaynak_oz_ikinci_gecis_TR.pdf">PDF</a></div></div></div><p class="matnote">Dosyalar assets/ klasöründe; düğmeler oraya bağlanır. index.html düzenlenebilir, assets/ olduğu gibi kalsın.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="rule"></div>
+ <p class="f1" style="margin-top:32px">Kırmızı bir pozisyondur, kaplama değil.</p>
+ <p class="f2">Bütün analitik bulgular romanın tam Türkçe metnine dayanır (59 bölüm, ~123.300 sözcük). ʿayn çerçevesi prodüksiyonun yorumsal örtüsüdür; Pamuk bu kavramı bu bölümler için kullanmaz. Künyeler masaya sunulmadan sayfa düzeyinde teyit edilmeli.</p>
+</div></footer>
+<script>
+const DATA={"motifs": ["görme", "körlük", "resim", "ölüm", "aşk", "frenk", "kırmızı"], "motifLabel": {"görme": "görme / bakış", "körlük": "körlük", "resim": "resim / suret", "ölüm": "ölüm / cinayet", "aşk": "aşk", "frenk": "Frenk / üslup", "kırmızı": "kırmızı / renk"}, "chapters": [{"i": 1, "title": "Ben Ölüyüm", "voice": "kurban", "words": 1047, "m": {"görme": 18, "körlük": 0, "resim": 11, "ölüm": 27, "aşk": 6, "frenk": 0, "kırmızı": 3}}, {"i": 2, "title": "Benim Adım Kara", "voice": "kara", "words": 1279, "m": {"görme": 21, "körlük": 1, "resim": 7, "ölüm": 9, "aşk": 18, "frenk": 2, "kırmızı": 1}}, {"i": 3, "title": "Ben, Köpek", "voice": "imge", "words": 1311, "m": {"görme": 14, "körlük": 0, "resim": 4, "ölüm": 1, "aşk": 5, "frenk": 5, "kırmızı": 5}}, {"i": 4, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 1997, "m": {"görme": 32, "körlük": 2, "resim": 43, "ölüm": 22, "aşk": 11, "frenk": 7, "kırmızı": 4}}, {"i": 5, "title": "Ben Eniştenizim", "voice": "enişte", "words": 1628, "m": {"görme": 34, "körlük": 0, "resim": 67, "ölüm": 5, "aşk": 16, "frenk": 9, "kırmızı": 5}}, {"i": 6, "title": "Ben, Orhan", "voice": "şeküre", "words": 855, "m": {"görme": 13, "körlük": 1, "resim": 7, "ölüm": 6, "aşk": 3, "frenk": 0, "kırmızı": 1}}, {"i": 7, "title": "Benim Adım Kara", "voice": "kara", "words": 1144, "m": {"görme": 18, "körlük": 2, "resim": 16, "ölüm": 5, "aşk": 16, "frenk": 2, "kırmızı": 3}}, {"i": 8, "title": "Benim Adım Ester", "voice": "ester", "words": 892, "m": {"görme": 15, "körlük": 0, "resim": 7, "ölüm": 0, "aşk": 8, "frenk": 0, "kırmızı": 1}}, {"i": 9, "title": "Ben, Şeküre", "voice": "şeküre", "words": 2601, "m": {"görme": 61, "körlük": 1, "resim": 26, "ölüm": 5, "aşk": 32, "frenk": 0, "kırmızı": 5}}, {"i": 10, "title": "Ben Bir Ağacım", "voice": "imge", "words": 1178, "m": {"görme": 12, "körlük": 1, "resim": 38, "ölüm": 2, "aşk": 12, "frenk": 5, "kırmızı": 5}}, {"i": 11, "title": "Benim Adım Kara", "voice": "kara", "words": 3142, "m": {"görme": 60, "körlük": 10, "resim": 116, "ölüm": 1, "aşk": 25, "frenk": 6, "kırmızı": 16}}, {"i": 12, "title": "Bana Kelebek Derler", "voice": "atölye", "words": 2004, "m": {"görme": 36, "körlük": 1, "resim": 98, "ölüm": 3, "aşk": 28, "frenk": 10, "kırmızı": 8}}, {"i": 13, "title": "Bana Leylek Derler", "voice": "atölye", "words": 1909, "m": {"görme": 34, "körlük": 6, "resim": 91, "ölüm": 14, "aşk": 14, "frenk": 5, "kırmızı": 7}}, {"i": 14, "title": "Bana Zeytin Derler", "voice": "atölye", "words": 1932, "m": {"görme": 56, "körlük": 33, "resim": 107, "ölüm": 7, "aşk": 10, "frenk": 1, "kırmızı": 4}}, {"i": 15, "title": "Benim Adım Ester", "voice": "ester", "words": 1215, "m": {"görme": 16, "körlük": 0, "resim": 5, "ölüm": 3, "aşk": 20, "frenk": 0, "kırmızı": 1}}, {"i": 16, "title": "Ben, Şeküre", "voice": "şeküre", "words": 1198, "m": {"görme": 19, "körlük": 0, "resim": 1, "ölüm": 5, "aşk": 6, "frenk": 1, "kırmızı": 0}}, {"i": 17, "title": "Ben Eniştenizim", "voice": "enişte", "words": 1480, "m": {"görme": 24, "körlük": 0, "resim": 27, "ölüm": 12, "aşk": 5, "frenk": 8, "kırmızı": 3}}, {"i": 18, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 1670, "m": {"görme": 23, "körlük": 0, "resim": 37, "ölüm": 19, "aşk": 15, "frenk": 0, "kırmızı": 5}}, {"i": 19, "title": "Ben, Para", "voice": "imge", "words": 1408, "m": {"görme": 15, "körlük": 1, "resim": 21, "ölüm": 2, "aşk": 12, "frenk": 9, "kırmızı": 2}}, {"i": 20, "title": "Benim Adım Kara", "voice": "kara", "words": 1043, "m": {"görme": 19, "körlük": 0, "resim": 35, "ölüm": 2, "aşk": 4, "frenk": 10, "kırmızı": 6}}, {"i": 21, "title": "Ben Eniştenizim", "voice": "enişte", "words": 1129, "m": {"görme": 21, "körlük": 0, "resim": 49, "ölüm": 16, "aşk": 5, "frenk": 9, "kırmızı": 5}}, {"i": 22, "title": "Benim Adım Kara", "voice": "kara", "words": 1430, "m": {"görme": 32, "körlük": 0, "resim": 29, "ölüm": 6, "aşk": 10, "frenk": 4, "kırmızı": 2}}, {"i": 23, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 1450, "m": {"görme": 18, "körlük": 0, "resim": 30, "ölüm": 12, "aşk": 6, "frenk": 4, "kırmızı": 3}}, {"i": 24, "title": "Benim Adım Ölüm", "voice": "imge", "words": 1011, "m": {"görme": 15, "körlük": 0, "resim": 77, "ölüm": 28, "aşk": 1, "frenk": 7, "kırmızı": 1}}, {"i": 25, "title": "Benim Adım Ester", "voice": "ester", "words": 1817, "m": {"görme": 34, "körlük": 6, "resim": 3, "ölüm": 9, "aşk": 20, "frenk": 0, "kırmızı": 6}}, {"i": 26, "title": "Ben, Şeküre", "voice": "şeküre", "words": 3890, "m": {"görme": 72, "körlük": 0, "resim": 35, "ölüm": 17, "aşk": 28, "frenk": 3, "kırmızı": 9}}, {"i": 27, "title": "Benim Adım Kara", "voice": "kara", "words": 1457, "m": {"görme": 29, "körlük": 0, "resim": 11, "ölüm": 11, "aşk": 23, "frenk": 1, "kırmızı": 4}}, {"i": 28, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 3158, "m": {"görme": 50, "körlük": 0, "resim": 100, "ölüm": 22, "aşk": 17, "frenk": 7, "kırmızı": 8}}, {"i": 29, "title": "Ben Eniştenizim", "voice": "enişte", "words": 3767, "m": {"görme": 65, "körlük": 3, "resim": 101, "ölüm": 46, "aşk": 20, "frenk": 16, "kırmızı": 22}}, {"i": 30, "title": "Ben, Şeküre", "voice": "şeküre", "words": 2323, "m": {"görme": 44, "körlük": 0, "resim": 10, "ölüm": 19, "aşk": 17, "frenk": 0, "kırmızı": 4}}, {"i": 31, "title": "Benim Adım Kırmızı", "voice": "imge", "words": 948, "m": {"görme": 26, "körlük": 6, "resim": 19, "ölüm": 2, "aşk": 3, "frenk": 2, "kırmızı": 29}}, {"i": 32, "title": "Ben, Şeküre", "voice": "şeküre", "words": 1392, "m": {"görme": 23, "körlük": 0, "resim": 2, "ölüm": 13, "aşk": 13, "frenk": 0, "kırmızı": 2}}, {"i": 33, "title": "Benim Adım Kara", "voice": "kara", "words": 3671, "m": {"görme": 60, "körlük": 0, "resim": 31, "ölüm": 15, "aşk": 12, "frenk": 6, "kırmızı": 10}}, {"i": 34, "title": "Ben, Şeküre", "voice": "şeküre", "words": 3341, "m": {"görme": 37, "körlük": 1, "resim": 22, "ölüm": 30, "aşk": 7, "frenk": 1, "kırmızı": 5}}, {"i": 35, "title": "Ben, At", "voice": "imge", "words": 771, "m": {"görme": 15, "körlük": 1, "resim": 40, "ölüm": 2, "aşk": 3, "frenk": 11, "kırmızı": 5}}, {"i": 36, "title": "Benim Adım Kara", "voice": "kara", "words": 2470, "m": {"görme": 49, "körlük": 2, "resim": 38, "ölüm": 32, "aşk": 6, "frenk": 3, "kırmızı": 5}}, {"i": 37, "title": "Ben Eniştenizim", "voice": "enişte", "words": 1311, "m": {"görme": 31, "körlük": 0, "resim": 7, "ölüm": 14, "aşk": 6, "frenk": 4, "kırmızı": 13}}, {"i": 38, "title": "Üstat Osman, Ben", "voice": "atölye", "words": 1969, "m": {"görme": 30, "körlük": 1, "resim": 65, "ölüm": 13, "aşk": 19, "frenk": 2, "kırmızı": 6}}, {"i": 39, "title": "Benim Adım Ester", "voice": "ester", "words": 1473, "m": {"görme": 24, "körlük": 0, "resim": 10, "ölüm": 7, "aşk": 6, "frenk": 0, "kırmızı": 0}}, {"i": 40, "title": "Benim Adım Kara", "voice": "kara", "words": 1108, "m": {"görme": 15, "körlük": 0, "resim": 13, "ölüm": 11, "aşk": 2, "frenk": 0, "kırmızı": 0}}, {"i": 41, "title": "Üstat Osman, Ben", "voice": "atölye", "words": 4281, "m": {"görme": 70, "körlük": 3, "resim": 229, "ölüm": 19, "aşk": 34, "frenk": 13, "kırmızı": 29}}, {"i": 42, "title": "Benim Adım Kara", "voice": "kara", "words": 2971, "m": {"görme": 63, "körlük": 1, "resim": 112, "ölüm": 10, "aşk": 10, "frenk": 8, "kırmızı": 19}}, {"i": 43, "title": "Bana Zeytin Derler", "voice": "atölye", "words": 513, "m": {"görme": 8, "körlük": 0, "resim": 27, "ölüm": 1, "aşk": 2, "frenk": 0, "kırmızı": 0}}, {"i": 44, "title": "Bana Kelebek Derler", "voice": "atölye", "words": 519, "m": {"görme": 8, "körlük": 0, "resim": 27, "ölüm": 0, "aşk": 2, "frenk": 0, "kırmızı": 2}}, {"i": 45, "title": "Bana Leylek Derler", "voice": "atölye", "words": 530, "m": {"görme": 6, "körlük": 0, "resim": 28, "ölüm": 0, "aşk": 1, "frenk": 1, "kırmızı": 0}}, {"i": 46, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 2399, "m": {"görme": 64, "körlük": 18, "resim": 80, "ölüm": 5, "aşk": 19, "frenk": 9, "kırmızı": 11}}, {"i": 47, "title": "Ben, Şeytan", "voice": "imge", "words": 1203, "m": {"görme": 8, "körlük": 0, "resim": 17, "ölüm": 1, "aşk": 3, "frenk": 4, "kırmızı": 4}}, {"i": 48, "title": "Ben, Şeküre", "voice": "şeküre", "words": 879, "m": {"görme": 9, "körlük": 0, "resim": 1, "ölüm": 12, "aşk": 3, "frenk": 0, "kırmızı": 1}}, {"i": 49, "title": "Benim Adım Kara", "voice": "kara", "words": 3491, "m": {"görme": 79, "körlük": 4, "resim": 106, "ölüm": 10, "aşk": 37, "frenk": 3, "kırmızı": 9}}, {"i": 50, "title": "Biz, İki Abdal", "voice": "imge", "words": 760, "m": {"görme": 17, "körlük": 2, "resim": 25, "ölüm": 5, "aşk": 5, "frenk": 7, "kırmızı": 6}}, {"i": 51, "title": "Üstat Osman, Ben", "voice": "atölye", "words": 4641, "m": {"görme": 113, "körlük": 30, "resim": 164, "ölüm": 8, "aşk": 44, "frenk": 4, "kırmızı": 21}}, {"i": 52, "title": "Benim Adım Kara", "voice": "kara", "words": 4572, "m": {"görme": 114, "körlük": 23, "resim": 138, "ölüm": 15, "aşk": 30, "frenk": 10, "kırmızı": 20}}, {"i": 53, "title": "Benim Adım Ester", "voice": "ester", "words": 3350, "m": {"görme": 55, "körlük": 4, "resim": 3, "ölüm": 17, "aşk": 15, "frenk": 1, "kırmızı": 4}}, {"i": 54, "title": "Ben, Kadın", "voice": "imge", "words": 1182, "m": {"görme": 22, "körlük": 0, "resim": 4, "ölüm": 1, "aşk": 19, "frenk": 2, "kırmızı": 3}}, {"i": 55, "title": "Bana Kelebek Derler", "voice": "atölye", "words": 3243, "m": {"görme": 40, "körlük": 1, "resim": 100, "ölüm": 22, "aşk": 18, "frenk": 11, "kırmızı": 11}}, {"i": 56, "title": "Bana Leylek Derler", "voice": "atölye", "words": 2224, "m": {"görme": 43, "körlük": 1, "resim": 58, "ölüm": 10, "aşk": 9, "frenk": 3, "kırmızı": 12}}, {"i": 57, "title": "Bana Zeytin Derler", "voice": "atölye", "words": 2503, "m": {"görme": 40, "körlük": 5, "resim": 58, "ölüm": 11, "aşk": 18, "frenk": 6, "kırmızı": 7}}, {"i": 58, "title": "Katil Diyecekler Bana", "voice": "katil", "words": 6815, "m": {"görme": 124, "körlük": 17, "resim": 146, "ölüm": 49, "aşk": 40, "frenk": 32, "kırmızı": 40}}, {"i": 59, "title": "Ben, Şeküre", "voice": "şeküre", "words": 2823, "m": {"görme": 42, "körlük": 2, "resim": 55, "ölüm": 16, "aşk": 16, "frenk": 6, "kırmızı": 6}}], "imge": [3, 10, 19, 24, 31, 35, 47, 50, 54], "voiceOrder": ["imge", "kara", "atölye", "şeküre", "katil", "enişte", "ester", "kurban"], "voiceLabel": {"imge": "İmge (nesne-anlatıcı)", "kara": "Kara", "atölye": "Atölye / Üstat Osman", "şeküre": "Şeküre (hane)", "katil": "Katil", "enişte": "Enişte", "ester": "Ester", "kurban": "Kurban (ceset)"}, "freq": [["resim", 1016], ["nakkaş", 681], ["görmek", 633], ["üstat", 572], ["göz", 554], ["bakmak", 539], ["kitap", 508], ["güzel", 462], ["zaman", 430], ["padişah", 352], ["ölmek", 348], ["çizmek", 261], ["hikâye", 208], ["renk", 187], ["nakış", 184], ["kör", 184], ["aşk", 162], ["frenk", 138], ["üslup", 78], ["suret", 5]]};
+const $=(s,r=document)=>r.querySelector(s);
+const mk=(c)=>{const d=document.createElement('div');if(c)d.className=c;return d;};
+const imge=new Set(DATA.imge);
+// spine
+(()=>{const s=$('#spine');if(!s)return;
+ DATA.chapters.forEach((c,idx)=>{const b=mk('beat'+(imge.has(c.i)?' imge':''));
+  b.style.transitionDelay=(idx*0.012)+'s';
+  b.dataset.tip='B'+c.i+' · '+c.title+' — '+DATA.voiceLabel[c.voice];
+  s.appendChild(b);});})();
+// heatmap
+function mix(a,b,u){return a.map((v,i)=>Math.round(v+(b[i]-v)*u));}
+function heat(t){t=Math.max(0,Math.min(1,t));const a=[28,32,64],g=[200,162,76],r=[198,58,34];
+ let c=t<.5?mix(a,g,t/.5):mix(g,r,(t-.5)/.5);return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
+(()=>{const grid=$('#heat');if(!grid)return;const ch=DATA.chapters;
+ grid.style.gridTemplateColumns='var(--rowlabel) repeat('+ch.length+',minmax(8px,1fr))';
+ const lab=(t)=>{const d=mk('hlabel');d.textContent=t;grid.appendChild(d);};
+ const per=(c,m)=>(c.m[m]/c.words)*1000;
+ lab('anlatıcı');
+ ch.forEach(c=>{const cell=mk('hcell voice-'+c.voice+(imge.has(c.i)?' imgecell':''));
+   cell.dataset.tip='B'+c.i+' · '+c.title+' — '+DATA.voiceLabel[c.voice];grid.appendChild(cell);});
+ DATA.motifs.forEach(m=>{const mx=Math.max.apply(null,ch.map(c=>per(c,m)))||1;lab(DATA.motifLabel[m]);
+   ch.forEach(c=>{const cell=mk('hcell');cell.style.background=heat(per(c,m)/mx);
+     if(m==='körlük'&&c.i===14)cell.classList.add('peak');
+     cell.dataset.tip='B'+c.i+' · '+DATA.motifLabel[m]+' — '+per(c,m).toFixed(1)+'/1000 söz';
+     grid.appendChild(cell);});});
+ lab('');ch.forEach(c=>{const t=mk('tick');if(c.i===1||c.i===59||c.i%5===0)t.textContent=c.i;grid.appendChild(t);});})();
+// legend
+(()=>{const L=$('#legend');if(!L)return;DATA.voiceOrder.forEach(v=>{const it=mk('it');
+  const sw=mk('sw');sw.classList.add('voice-'+v);const sp=document.createElement('span');
+  sp.textContent=DATA.voiceLabel[v];it.append(sw,sp);L.appendChild(it);});})();
+// freq
+(()=>{const w=$('#freq');if(!w)return;const max=DATA.freq[0][1];
+ DATA.freq.forEach(([word,n],idx)=>{const row=mk('frow'+(word==='suret'?' hl':''));
+  const l=mk('flab');l.textContent=word;const tr=mk('ftrack');const bar=mk('fbar'+(word==='suret'?' fred':''));
+  bar.style.setProperty('--w',(n/max*100)+'%');bar.style.transitionDelay=(idx*0.03)+'s';
+  const v=mk('fval');v.textContent=n;tr.appendChild(bar);row.append(l,tr,v);w.appendChild(row);});})();
+// tooltip
+(()=>{const tip=$('#tip');document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');
+ if(t){tip.textContent=t.dataset.tip;tip.style.opacity=1;
+  tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-12)+'px';
+  tip.style.top=(e.clientY+18)+'px';}else tip.style.opacity=0;});})();
+// reveals + animations
+(()=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ const f=$('#bulgular');if(f){const fio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$('#freq').classList.add('go');fio.disconnect();}}),{threshold:.25});fio.observe(f);}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>$('#spine').classList.add('go'),180);}
+ else{$('#spine').classList.add('go');$('#freq')&&$('#freq').classList.add('go');}})();
+</script>
+</body></html>
